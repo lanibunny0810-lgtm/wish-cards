@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wish cards to fill</title>
+<meta name="claude:search" content="A greeting card maker for fill-in-the-blank wishes. A person picks a card from a choice board of twelve, such as birthday, thank you or get well, changes the words and blanks, then copies a link for a friend, who fills it out and sends a link back. Everything looks hand drawn and gently moves: animated crayon pictures, wobbly ink lines and handwriting on pink paper. Like an e-card, digital greeting card or friendship questionnaire.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Caveat:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff9db8,#4a1033);--ink:light-dark(#3d0b2a,#ffe9ef);--panel:light-dark(#fff,#2f0820);--line:light-dark(#b56a87,#a55f80);--go:light-dark(#3d0b2a,#ffe14d);--goink:light-dark(#fff,#3d0b2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.4 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip}
+header,main{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:22px 14px}
+h1,h2,h3{font-family:"Gochi Hand","Comic Sans MS",cursive;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,54px)}h2{font-size:24px}
+p{margin:0}
+main{padding-bottom:64px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.two>:first-child{position:sticky;top:16px}
+.one{max-width:560px;margin:auto;display:grid;gap:18px}
+@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}.two>:first-child{position:static}}
+.card{background:#fffdf8;color:#2c1424;border-radius:10px;overflow:hidden;box-shadow:0 14px 0 -6px #3d0b2a33,0 20px 34px #3d0b2a40;color-scheme:light}
+.in{padding:22px clamp(18px,5%,32px) 28px;display:grid;gap:16px}
+.card h2{font-size:clamp(32px,5vw,42px);overflow-wrap:anywhere}
+.in p{white-space:pre-wrap;overflow-wrap:anywhere}
+.blank b{display:block;font-weight:600;overflow-wrap:anywhere}
+.blank span{display:block;min-height:34px;border-bottom:2px dotted #a77f92;font:700 25px/1.25 Caveat,cursive;color:#a3134f;white-space:pre-wrap;overflow-wrap:anywhere}
+.sig{font:700 27px/1.2 Caveat,cursive;text-align:end;overflow-wrap:anywhere}
+.panel{background:var(--panel);border-radius:14px;padding:22px clamp(16px,4%,26px);display:grid;gap:18px}
+label,legend{font-weight:600;display:block;margin-bottom:5px;padding:0}
+fieldset{border:0;margin:0;padding:0}
+input,textarea{width:100%;font:19px/1.35 "Patrick Hand","Comic Sans MS",cursive;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:46px}
+textarea{resize:vertical}
+.card textarea,.card input{border-color:#a77f92;font:700 23px/1.25 Caveat,cursive;color:#a3134f;background:#fff}
+button{font:19px/1.2 "Patrick Hand","Comic Sans MS",cursive;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;min-height:46px;cursor:pointer}
+button.go{background:var(--go);color:var(--goink);border-color:var(--go)}
+.card button.go,.card button.go:hover{background:#3d0b2a;border-color:#3d0b2a;color:#fff}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #1488e8;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.pics button{padding:0;border-radius:8px;overflow:hidden;min-height:44px;border:3px solid transparent}
+.pics button[aria-pressed=true]{border-color:var(--ink)}
+.q{display:flex;gap:8px;margin-bottom:8px}.q button{flex:none;width:46px;padding:0}
+.q svg{width:16px;vertical-align:middle}
+.small{font-size:16px}
+#toast{position:fixed;inset:auto 16px 18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#3d0b2a;color:#fff;border:1px solid #ff9db8;border-radius:12px;padding:10px 18px;display:flex;gap:14px;align-items:center;z-index:5}
+#toast button{border-color:#fff8;padding:6px 14px;min-height:44px}
+
+/* drawn by hand */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='240' fill='none' stroke='%23d9688a' stroke-opacity='.32' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 52c-22-14-20-32-8-32 6 0 8 6 9 10 2-6 6-11 13-9 11 3 6 20-14 31M172 30l7 15 17 1-13 12 5 17-15-9-14 11 3-18-14-11 18-2zM100 128c12-12 26 2 16 12s-28 0-22-14 28-18 38-4M212 150c-20-13-18-29-7-29 6 0 8 6 8 9 2-6 6-10 12-8 10 3 5 18-13 28M40 176l5 12 14 1-10 9 4 14-13-7-11 9 2-15-11-8 14-2zM140 206q10-14 18 0t18 0 18-2'/%3E%3C/svg%3E")}
+.panel,.card,.tile{border:2.5px solid #2c1424;border-radius:30px 8px 26px 10px/10px 28px 8px 30px;box-shadow:5px 6px 0 #3d0b2a55}
+.panel{border-color:var(--ink)}
+header button{background:var(--panel)}
+button,input,textarea{border-width:2.5px;border-color:var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+textarea{border-radius:22px 7px 20px 8px/8px 20px 7px 22px}
+.pics button{border-radius:12px 5px 14px 6px/6px 14px 5px 12px;background:#fffdf8;padding:2px}
+.pics button[aria-pressed=true]{border:4px solid var(--ink);box-shadow:0 0 0 3px #ffe14d}
+.blank span{border-bottom:0;padding-bottom:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='8'%3E%3Cpath d='M0 4q30-4 60 0t60 0 60 1 60-1' fill='none' stroke='%232c1424' stroke-width='2'/%3E%3C/svg%3E") repeat-x bottom}
+.card>.art{margin:10px 10px 0}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
+@media(max-width:940px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}
+.tile,.tile:hover{position:relative;background:#fffdf8;color:#2c1424;padding:9px 9px 12px;text-align:center;font:clamp(22px,3vw,27px)/1.05 "Gochi Hand","Comic Sans MS",cursive;border-color:#2c1424}
+.tile .art{margin-bottom:9px}
+.tile::before{content:"";position:absolute;z-index:1;top:-11px;left:50%;width:64px;height:21px;margin-left:-32px;background:#ffe14dd9;border:2px solid #2c1424;border-radius:3px 6px 2px 7px;transform:rotate(-3deg)}
+.tile:nth-child(3n+1){transform:rotate(-1.6deg)}.tile:nth-child(3n+2){transform:rotate(1.2deg)}.tile:nth-child(4n){transform:rotate(-.7deg)}
+.tile:hover,.tile:focus-visible{transform:rotate(0) scale(1.03)}
+.tile{transition:transform .15s}
+.art{position:relative;aspect-ratio:5/3;overflow:hidden}.art img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.blank i{display:block;font-style:normal}
+.open{animation:drop .7s ease-out}.open .in{transform-origin:top;animation:unfold .9s .25s ease-out backwards}
+.open .blank i{animation:write 1.1s calc(1.1s + var(--i)*.8s) linear backwards}
+@keyframes drop{0%{transform:translateY(-40px) rotate(-5deg);opacity:0}60%{transform:translateY(6px) rotate(1.5deg);opacity:1}}
+@keyframes unfold{0%{transform:perspective(900px) rotateX(-92deg);opacity:0}65%{transform:perspective(900px) rotateX(12deg);opacity:1}}
+@keyframes write{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-2%)}}
+@keyframes wag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(13deg)}}
+@keyframes flick{0%,100%{transform:none}25%{transform:scaleY(1.12) skewX(3deg)}50%{transform:scaleY(.94) skewX(-3deg)}75%{transform:scaleY(1.06) skewX(1deg)}}
+@keyframes pop{0%{transform:scale(.08);opacity:0}4%{opacity:1}22%{transform:scale(1)}65%{transform:scale(1.05);opacity:1}88%,100%{transform:scale(1.1) translateY(4%);opacity:0}}
+@keyframes blinkoff{0%,45%{opacity:0}50%,95%{opacity:1}100%{opacity:0}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.1}}
+@keyframes drift{0%{transform:translate(-20%,18%) rotate(-12deg);opacity:0}15%{opacity:1}50%{transform:translate(2%,-3%) rotate(8deg)}85%{opacity:1}100%{transform:translate(24%,-20%) rotate(-6deg);opacity:0}}
+@keyframes shoot{0%{transform:translate(-62%,34%);opacity:0}4%{opacity:1}16%,82%{transform:none;opacity:1}92%,100%{transform:translate(32%,-17%);opacity:0}}
+@keyframes fall{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+@keyframes rise{0%{transform:translateY(8%);opacity:0}35%{opacity:1}100%{transform:translate(2%,-12%);opacity:0}}
+@keyframes beat{0%,40%,100%{transform:none}15%{transform:scale(1.16)}28%{transform:scale(.97)}}
+@keyframes slide{0%,100%{transform:translateX(-3%)}50%{transform:translateX(3%)}}
+@keyframes peek{0%,100%{transform:translateY(7%)}50%{transform:translateY(-3%)}}
+@keyframes blink{0%,91%,100%{transform:none}95%{transform:scaleY(.08)}}
+@keyframes crawl{0%,100%{transform:none}25%{transform:translateX(-5%) rotate(-7deg)}50%{transform:translateX(-10%) rotate(5deg)}75%{transform:translateX(-5%) rotate(-5deg)}}
+@keyframes scribble{0%{clip-path:inset(0 100% 0 0)}45%,90%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
+[data-still] :is(.art img,.open,.open *){animation:none!important}
+@media(prefers-reduced-motion:reduce){.art img,.open,.open *{animation:none!important}.tile{transition:none}#still{display:none}}
+</style></head><body>
+<header><h1 id="top">Pick a card to make</h1><div class="row"><button id="home" hidden>Choice board</button><button id="still">Pause drawings</button><button id="openbtn">Open a card</button></div></header>
+<main>
+<section id="openbox" class="panel" hidden style="margin-bottom:20px">
+<div><label for="paste">Paste the link someone sent you</label><textarea id="paste" rows="2"></textarea></div>
+<div class="row"><button class="go" id="pastego">Open it</button><button id="pasteno">Close</button></div>
+<div id="kept"></div></section>
+<div id="pick"><p id="resume" style="margin-bottom:26px" hidden><button class="go" id="go-on"></button></p><div class="board" id="board"></div></div>
+<div id="make" class="two" hidden><div id="preview"></div>
+<form class="panel" id="form">
+<fieldset><legend>Picture</legend><div class="pics" id="pics"></div></fieldset>
+<div class="pair"><div><label for="to">To</label><input id="to" maxlength="40" placeholder="Friend's name"></div><div><label for="from">From</label><input id="from" maxlength="40" placeholder="Your name"></div></div>
+<div><label for="title">Front of the card</label><input id="title" maxlength="70"></div>
+<div><label for="msg">Your wish</label><textarea id="msg" rows="3" maxlength="500"></textarea></div>
+<fieldset><legend>Blanks for your friend to fill out</legend><div id="qs"></div><button type="button" id="add">Add a blank</button></fieldset>
+<div class="row"><button class="go" type="submit">Get the link to send</button><button type="button" id="try">See it as your friend</button></div>
+<div id="out1"></div></form></div>
+<div id="view" class="one" hidden></div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const HOME='https://claude.ai/artifact/NRxejWdnRW6UHukusKcrCW';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inClaude=!!window.claude||/claude/.test(location.hostname);
+const base=()=>inClaude&&HOME.startsWith('http')?HOME:location.href.split('#')[0];
+const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+
+/* pictures */
+const burst=(x,y,r,c,n=14)=>N(n,i=>{const a=i/n*6.283,q=i%2?.72:1,X=Math.cos(a),Y=Math.sin(a);return `<path d="M${x+X*r*.28} ${y+Y*r*.28}L${x+X*r*q} ${y+Y*r*q}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><circle stroke="none" cx="${x+X*r*(q+.12)}" cy="${y+Y*r*(q+.12)}" r="2.6" fill="${c}"/>`});
+const flower=(x,y,r,c,m,s)=>`<path d="M${x} ${y}Q${x+(200-x)*.2} 190 ${200+(x-200)*.12} 262" stroke="#1f6b45" stroke-width="6" fill="none"/>`+N(8,i=>`<ellipse cx="${x}" cy="${y-r*.62}" rx="${r*.33}" ry="${r*.52}" fill="${i%2?c:s}" transform="rotate(${i*45} ${x} ${y})"/>`)+`<circle cx="${x}" cy="${y}" r="${r*.33}" fill="${m}"/><path d="M${x-r*.33} ${y}a${r*.33} ${r*.33} 0 0 0 ${r*.66} 0z" fill="#0002" stroke="none"/>`;
+const seed=(x,y,a,s=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"><path d="M0 0V24"/>${[-50,-25,0,25,50].map(d=>`<path d="M0 0V-13" transform="rotate(${d})"/>`).join('')}<path d="M0 22v7" stroke="#7a4a1e" stroke-width="4"/></g>`;
+const ART={
+cake:['Birthday cake',`<rect width="400" height="240" fill="#ffcf3f"/><path d="M0 196h400v44H0z" fill="#e8456b"/>
+@@swing 50 0 3 0@@${N(9,i=>`<path d="M${i*50-10} 0h40l-20 36z" fill="${['#e8456b','#fff','#1a8f8a'][i%3]}"/>`)}@@@@
+<ellipse cx="206" cy="212" rx="136" ry="13" fill="#b92c50"/><ellipse cx="200" cy="205" rx="130" ry="13" fill="#fff"/>
+<path d="M95 132h210v66q-105 16-210 0z" fill="#8a4326"/><path d="M255 132h50v66q-24 5-50 7z" fill="#6d3119" stroke="none"/>
+<path d="M95 166q105 14 210 0v9q-105 14-210 0z" fill="#ffdfe8"/>
+<path d="M90 128q0-20 110-20t110 20v14q-6 18-18 0-10-10-18 4-8 26-20 2-10-10-20 2-10 18-20-2-10-10-20 4-8 26-20-2-10-10-20 0-10 20-20-2-10-10-18 0-10 16-26-6z" fill="#ff8fab"/><ellipse cx="200" cy="126" rx="104" ry="13" fill="#ffc0d0"/>
+${[130,165,200,235,270].map((x,i)=>`<rect x="${x-5}" y="${72+i%2*5}" width="10" height="54" rx="2" fill="${i%2?'#1a8f8a':'#fff'}"/><path d="M${x-5} ${92+i%2*5}l10-8v8l-10 8z" fill="${i%2?'#fff':'#e8456b'}"/>`).join('')}${[0,1].map(o=>`@@flick 50 28 ${o?.7:.9} ${o*.3}@@`+[130,165,200,235,270].map((x,i)=>i%2==o?`<path d="M${x} ${40+i%2*5}q15 19 0 30q-15-11 0-30z" fill="#ff6b1a"/><path d="M${x} ${53+i%2*5}q7 10 0 16q-7-6 0-16z" fill="#fff3b0"/>`:'').join('')).join('')}`],
+year:['Fireworks',`<defs><linearGradient id="ny" x2="0" y2="1"><stop stop-color="#0b1a4a"/><stop offset="1" stop-color="#2b4fa8"/></linearGradient></defs><rect width="400" height="240" fill="url(#ny)"/>
+@@pop 27.5 34 4 0@@${burst(110,82,60,'#ffe14d',18)}@@pop 71 28 4 1.4@@${burst(284,68,50,'#ff6f91',16)}@@pop 51.5 52 4 2.6@@${burst(206,126,34,'#7ff0e0',12)}@@pop 89.5 54 5 3.4@@${burst(358,130,24,'#fff',10)}@@pop 8 59 5 1@@${burst(32,142,22,'#ff9f43',10)}@@@@
+<path d="M0 186h34v-22h30v14h26v-34h34v40h28v-18h40v24h30v-46h8v-14h6v14h16v46h34v-28h38v18h28v-26h48v96H0z" fill="#14265e"/>
+${N(34,i=>`<rect x="${8+i*37%384}" y="${192+i*13%20}" width="5" height="7" fill="#ffe14d" stroke="none"/>`)}@@blinkoff 50 50 3 0@@${N(12,i=>`<rect x="${8+i*111%384}" y="${192+i*39%20}" width="5" height="7" fill="#14265e" stroke="none"/>`)}@@@@
+<path d="M0 218q200-14 400 0v22H0z" fill="#0a1438"/>`],
+wish:['Dandelion',`<defs><linearGradient id="dw" x2="0" y2="1"><stop stop-color="#1ba3b8"/><stop offset="1" stop-color="#8fe0cf"/></linearGradient></defs><rect width="400" height="240" fill="url(#dw)"/><circle cx="322" cy="56" r="30" fill="#ffe98a"/>
+<path d="M0 186q110-46 220-12t180-20v86H0z" fill="#4fb58a"/><path d="M0 212q140-34 400-4v32H0z" fill="#1f7a58"/>
+@@swing 30 100 4 0@@<path d="M128 112q14 70-6 128" stroke="#155c41" stroke-width="7" fill="none"/>
+${N(22,i=>`<g transform="translate(128 100) rotate(${i*16.36})"><path d="M0 0V-${i%2?46:60}" stroke="#fff" stroke-width="1.6"/><g transform="translate(0 -${i%2?46:60})" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M0 0l-9-9M0 0v-13M0 0l9-9"/></g></g>`)}<circle cx="128" cy="100" r="11" fill="#8a5a2b"/>
+@@drift 55 35 7 0@@${seed(222,84,50)}@@drift 65 50 8 5@@${seed(262,120,64,.9)}@@drift 71 21 6 3@@${seed(284,50,40,.9)}@@drift 84 44 7 2@@${seed(338,106,58,.8)}@@drift 93 17 8 1@@${seed(372,40,48,.65)}@@@@
+<path d="M40 240q-6-30-24-44q34 8 38 44zM340 240q4-34 30-50q-12 24-10 50z" fill="#155c41"/>`],
+star:['Night sky',`<defs><linearGradient id="st" x2="0" y2="1"><stop stop-color="#12224f"/><stop offset="1" stop-color="#e0698a"/></linearGradient></defs><rect width="400" height="240" fill="url(#st)"/>
+${N(36,i=>`<circle cx="${i*83%400}" cy="${i*47%150}" r="${1.4+i%3*.7}" fill="#fff" stroke="none"/>`)}@@twinkle 50 50 2.4 0@@${N(12,i=>`<path d="M${20+i*97%370} ${12+i*41%110}v12m-6-6h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`)}@@shoot 73 28 6 0@@
+<path d="M290 62L96 128 282 78z" fill="#fff6c9" opacity=".75"/><path d="M296 38l9 20 22 2-17 15 5 22-19-12-19 12 5-22-17-15 22-2z" fill="#ffe14d"/>
+@@@@<path d="M0 190l76-52 60 40 84-62 78 58 46-30 56 40v56H0z" fill="#5b2a63"/><path d="M220 116l78 58-40-8-24 6z" fill="#7a3c78" stroke="none"/><path d="M0 214q120-34 230-12t170-10v48H0z" fill="#2a1240"/>
+<path d="M62 208v-26l22-16 22 16v26z" fill="#150722"/><rect x="77" y="186" width="14" height="13" fill="#ffd34d"/>`],
+bloom:['Flowers',`<rect width="400" height="240" fill="#ffb38a"/><circle cx="200" cy="120" r="112" fill="#ffd2b0" stroke="none"/>
+@@swing 50 109 3.6 0@@${flower(92,88,44,'#fff','#ffc42e','#ffe9ee')}@@swing 50 109 4.2 1.5@@${flower(308,92,46,'#e23d62','#ffc42e','#c92a50')}@@swing 50 109 3.2 .8@@${flower(148,56,34,'#ffd23f','#a34a12','#ffbf1f')}@@swing 50 109 3.9 2.4@@${flower(256,50,32,'#fff','#e23d62','#ffe9ee')}@@swing 50 109 4.6 .4@@${flower(200,104,54,'#f0567d','#ffe14d','#ff7d9c')}@@@@
+<path d="M120 160q-34-6-44 18 34 8 52-4zM282 162q34-6 44 18-34 8-52-4z" fill="#2f8a5b"/>
+<path d="M142 166q58 18 116 0l-28 74h-60z" fill="#1a7f86"/><path d="M226 172q18-2 32-6l-28 74h-22z" fill="#11646a" stroke="none"/>`],
+party:['Balloons',`<rect width="400" height="240" fill="#8fdcf0"/><path d="M0 206q100-26 210-8t190-10v52H0z" fill="#ffe14d"/>
+${[[110,92,'#f0567d'],[292,88,'#ff8a2b'],[166,64,'#fff'],[238,60,'#8a5cd6'],[202,106,'#1fa37a']].map(([x,y,c],i)=>`@@sway 50 89 ${3+i*.4} ${i*.7}@@<path d="M${x} ${y+46}Q${x+(200-x)*.3} 180 200 214" stroke="#2c1424" stroke-width="2.4" fill="none"/><path d="M${x} ${y+44}l-7 11h14z" fill="${c}"/><ellipse cx="${x}" cy="${y}" rx="35" ry="45" fill="${c}"/><path d="M${x-19} ${y-8}q2-17 14-23" stroke="#fffc" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}
+@@@@<path d="M176 206h48v28h-48z" fill="#f0567d"/><path d="M196 206h9v28h-9z" fill="#ffe14d"/>${[0,5].map(d=>`@@fall 50 50 10 ${d}@@`+N(16,i=>`<path d="M${i*71%390} ${20+i*53%170}l9 6" stroke="${['#f0567d','#fff','#1fa37a'][i%3]}" stroke-width="5" stroke-linecap="round"/>`)).join('')}`],
+mug:['Cup of tea',`<rect width="400" height="240" fill="#ffd9a0"/><path d="M0 178h400v62H0z" fill="#d9774a"/><path d="M286 16h86v96h-86z" fill="#aee3f2"/><path d="M329 16v96M286 64h86" stroke="#2c1424" stroke-width="4"/>
+<ellipse cx="184" cy="204" rx="112" ry="18" fill="#fff"/><path d="M246 116q56-8 50 32-6 36-60 30l4-15q34 4 38-18 2-18-32-14z" fill="#e8456b"/><path d="M112 96h144q4 76-30 106h-84q-34-30-30-106z" fill="#e8456b"/><ellipse cx="184" cy="96" rx="72" ry="15" fill="#fff"/><ellipse cx="184" cy="98" rx="60" ry="10" fill="#a85a24"/>
+@@beat 46 66 1.4 0@@<path d="M184 178c-40-24-32-46-16-46 9 0 14 7 16 13 2-6 8-13 17-13 16 0 23 22-17 46z" fill="#fff"/>
+${[152,184,216].map((x,i)=>`@@rise 50 30 3 ${i*.9}@@<path d="M${x} 78q-14-14 0-28t0-28" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}@@@@<path d="M40 186q-20-26 4-38 24 6 18 38z" fill="#ffe14d"/><path d="M46 148q4-14 16-12-2 12-16 12z" fill="#3b9a5c"/>`],
+mail:['Letter',`<rect width="400" height="240" fill="#5cc4b8"/>@@slide 50 50 6 0@@${N(7,i=>`<path d="M${i*66-20} ${30+i%2*24}q12-18 24 0 16-4 16 12h-52q-2-12 12-12z" fill="#fff"/>`)}
+@@peek 50 50 3.4 0@@<g transform="rotate(-5 200 140)"><path d="M112 40h176v120H112z" fill="#fffbe6"/><path d="M134 66h130M134 84h104" stroke="#8d7a86" stroke-width="4" stroke-linecap="round"/></g>@@@@<g transform="rotate(-5 200 140)"><path d="M88 104l112 74 112-74v112H88z" fill="#ff8fab"/><path d="M88 216l86-60M312 216l-86-60" stroke="#2c1424" stroke-width="2.6"/></g>@@beat 50 72 1.4 0@@<g transform="rotate(-5 200 140)"><path d="M200 206c-44-28-36-52-18-52 10 0 16 8 18 15 2-7 9-15 19-15 18 0 25 24-19 52z" fill="#e02450"/></g>
+@@@@<path d="M20 206q34-34 60-4" stroke="#fff" stroke-width="4" stroke-dasharray="9 9" fill="none"/>`],
+cat:['Cat',`<rect width="400" height="240" fill="#ffe14d"/><path d="M0 188h400v52H0z" fill="#f0567d"/><ellipse cx="200" cy="216" rx="142" ry="17" fill="#fff"/>
+@@wag 68 85 1.8 0@@<path d="M272 204q62 8 56-46-4-26-24-18 10 40-34 34z" fill="#f28a2e"/>@@@@<path d="M124 212q-6-92 76-92t76 92z" fill="#f28a2e"/><path d="M166 212q0-52 34-52t34 52z" fill="#fff3dc"/>
+<path d="M126 92l-4-66 46 28q32-8 64 0l46-28-4 66q2 58-74 58t-74-58z" fill="#ff9d42"/><path d="M134 60l-1-18 19 13zM266 60l1-18-19 13z" fill="#ffb9c9"/>
+<path d="M186 54v20M200 50v24M214 54v20" stroke="#a84e10" stroke-width="5" stroke-linecap="round"/>
+<path d="M193 108h14l-7 8z" fill="#e02450"/><path d="M200 116q-2 14-16 10M200 116q2 14 16 10M150 110l-42-6M150 118l-42 6M250 110l42-6M250 118l42 6" stroke="#2c1424" stroke-width="2.8" fill="none" stroke-linecap="round"/>@@blink 50 40 4 0@@<circle cx="168" cy="96" r="8" fill="#2c1424"/><circle cx="232" cy="96" r="8" fill="#2c1424"/><circle cx="171" cy="93" r="2.6" fill="#fff" stroke="none"/><circle cx="235" cy="93" r="2.6" fill="#fff" stroke="none"/>`],
+snow:['Snowman',`<rect width="400" height="240" fill="#4b8fd6"/><path d="M0 180q110-34 220-8t180-14v82H0z" fill="#fff"/>${[[62,176,1],[336,170,1.15],[284,172,.7]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0h12v16H-6z" fill="#7a4a1e"/><path d="M0-112l28 44H14l24 36H20l24 34h-88l24-34h-18l24-36h-14z" fill="#1f7a58"/></g>`).join('')}
+<circle cx="180" cy="182" r="48" fill="#fff"/><path d="M142 120l-46-26M104 98l-4-16" stroke="#6d3119" stroke-width="6" stroke-linecap="round"/>@@wag 54 50 1.6 0@@<path d="M212 124l50-34M254 96l14-2" stroke="#6d3119" stroke-width="6" stroke-linecap="round"/>@@@@<circle cx="180" cy="116" r="35" fill="#fff"/><circle cx="180" cy="66" r="26" fill="#fff"/><path d="M150 46h60v-7h-12V8h-36v31h-12z" fill="#2c1424"/><path d="M162 28h36v9h-36z" fill="#e02450"/><path d="M154 84q26 14 52 0v11q-10 6-18 6l6 30h-14l-4-29q-12 0-22-7z" fill="#e02450"/><path d="M180 66l32 7-32 5z" fill="#ff8a2b"/>${[[171,60],[190,60],[180,118],[180,166],[180,188]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#2c1424"/>`).join('')}
+${[0,4.5].map(d=>`@@fall 50 50 9 ${d}@@`+N(26,i=>`<circle stroke="none" cx="${i*79%396}" cy="${i*43%168}" r="${2.5+i%3}" fill="#fff"/>`)).join('')}`],
+luck:['Four-leaf clover',`<rect width="400" height="240" fill="#c9ec8a"/><circle cx="200" cy="112" r="104" fill="#fff6b8" stroke="none"/><path d="M0 210q200-30 400 0v30H0z" fill="#4fa352"/>
+@@swing 48 97 3.6 0@@<path d="M202 116q26 60-10 116" stroke="#1f6b3a" stroke-width="10" fill="none" stroke-linecap="round"/>${[45,135,225,315].map((a,i)=>`<g transform="rotate(${a} 200 108)"><path d="M200 106c-58-34-44-86-18-84 10 0 16 8 18 15 2-7 8-15 18-15 26-2 40 50-18 84z" fill="${i%2?'#2f9a4f':'#3fb562'}"/><path d="M200 98V58" stroke="#bfeaa0" stroke-width="4" stroke-linecap="round"/></g>`).join('')}
+@@crawl 82 70 5 0@@<g transform="translate(330 168)"><ellipse rx="25" ry="19" fill="#e02450"/><path d="M-25 0q-14-2-13 9 9 7 18 3z" fill="#2c1424"/><path d="M0-19V19" stroke="#2c1424" stroke-width="2.6"/><circle cx="-10" cy="-5" r="3.6" fill="#2c1424"/><circle cx="10" cy="-4" r="3.6" fill="#2c1424"/><circle cx="8" cy="9" r="3" fill="#2c1424"/></g>`],
+draw:['Crayons',`<rect width="400" height="240" fill="#fff"/>@@scribble 50 50 6 0@@<path d="M30 172q34-116 74-20t66-34 58 6 78-54" stroke="#f0567d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M44 66q26-34 46 0t46 0" stroke="#1ba3b8" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M36 208q80-14 168 2" stroke="#ffc42e" stroke-width="9" fill="none" stroke-linecap="round"/>
+${[[314,72,40,'#f0567d'],[214,196,74,'#ffc42e'],[152,56,64,'#1ba3b8']].map(([x,y,a,c],i)=>`@@swing ${x/4} ${y/2.4} ${1.6+i*.5} ${i*.6}@@<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-14-26L-5-46h10l9 20z" fill="${c}"/><path d="M-17-26h34V78h-34z" fill="${c}"/><path d="M-17-10h34v70h-34z" fill="#fffbe6"/><path d="M-9 4v42" stroke="${c}" stroke-width="6" stroke-linecap="round"/></g>`).join('')}`]};
+for(const k in ART)ART[k][1]=ART[k][1].replace(/<(path|rect|circle|ellipse) (?![^>]*stroke)/g,(m,t,i,all)=>all.lastIndexOf('<g',i)>all.lastIndexOf('</g',i)&&/^<g[^>]*stroke/.test(all.slice(all.lastIndexOf('<g',i)))?m:`<${t} class="ink" `);
+let uid=0;
+const CRAYON=`<filter id="crayon" filterUnits="userSpaceOnUse" x="-10" y="-10" width="420" height="260"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".32 .5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 5.35" result="g"/><feComposite in="d" in2="g" operator="in"/></filter>`,INK='<style>.ink{stroke:#2c1424;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}</style>';
+const svgUrl=b=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">${CRAYON}${INK}<g filter="url(#crayon)">${b}</g></svg>`);
+const layers={},flat={};
+function art(k,still){
+ if(still)return `<div class="art"><img alt="" src="${flat[k]??=svgUrl(ART[k][1].replace(/@@.*?@@/g,''))}"></div>`;
+ layers[k]??=('@@@@'+ART[k][1]).split('@@').slice(1).reduce((o,x,i)=>(i%2?o[o.length-1].push(svgUrl(x)):o.push([x]),o),[]);
+ return `<div class="art" role="img" aria-label="${ART[k][0]}">${layers[k].map(([m,u])=>{const [n,x,y,t,d]=m.split(' ');return `<img alt="" src="${u}"${n?` style="transform-origin:${x}% ${y}%;animation:${n} ${t}s -${d}s infinite ${/fall|rise|drift|shoot|pop/.test(n)?'linear':'ease-in-out'}"`:''}>`}).join('')}</div>`}
+
+const START={
+'New Year':{s:'year',title:'Happy New Year!',msg:'I hope this one is full of good surprises. Before it starts, fill this out so we can look back at it next December.',q:['My favorite moment of this past year was','Next year I really want to','One thing we have to do together is']},
+'Birthday':{s:'cake',title:'Happy birthday!',msg:'Another year of you, lucky us. Fill in the blanks before you blow out the candles.',q:['My birthday wish is','The best thing about being this age is','The cake I actually want is']},
+'Make a wish':{s:'wish',title:'Make a wish',msg:'I saved a wish for you. Write it down and send it back, and I will help it along.',q:['I wish for','It would make me so happy because','A small wish for you is']},
+'Best friends':{s:'star',title:'How well do we know us?',msg:'I am so glad you are my friend. Now finish these sentences, and be honest.',q:['I knew we were friends when','You always make me laugh when','A song that sounds like us is','Our next adventure should be']},
+'Thank you':{s:'bloom',title:'Thank you for being you',msg:'You make ordinary days better. I want to know what makes yours better too.',q:['Something that made me smile this week','Something I could use a hand with','A treat I never say no to']},
+'Congrats':{s:'party',title:'You did it!',msg:'I am so proud of you. Tell me everything, starting here.',q:['The best part was','The hardest part was','We should celebrate by']},
+'Get well':{s:'mug',title:'Feel better soon',msg:'Sending you a warm cup of something and a big hug. Fill this out from under your blanket.',q:['Right now I feel like','Something that would cheer me up is','When I am better I want to']},
+'Miss you':{s:'mail',title:'I miss you!',msg:'It has been too long. Write me back so I can catch up.',q:['The biggest news in my life is','Something that made me think of you','We should see each other when']},
+'Just because':{s:'cat',title:'Hi! Just because.',msg:'No reason for this card. You popped into my head, so now you have to answer some silly questions.',q:['If I were an animal I would be','My snack of the week is','The last thing that made me laugh was']},
+'Happy holidays':{s:'snow',title:'Happy holidays!',msg:'I hope yours are cozy and full of good food. Tell me about them.',q:['My favorite holiday tradition is','The coziest thing I can think of is','My holiday wish is']},
+'Good luck':{s:'luck',title:'Good luck!',msg:'You have got this. I found you a four-leaf clover, just in case.',q:['I am most nervous about','I am most excited about','After it is done I will']},
+'My own idea':{s:'draw',title:'',msg:'',q:['']}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const fresh=n=>({...clone(START[n]),to:'',from:''});
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const cleanCard=c=>({s:Object.hasOwn(ART,c?.s)?c.s:'wish',title:String(c?.title??'').slice(0,70),msg:String(c?.msg??'').slice(0,500),to:String(c?.to??'').slice(0,40),from:String(c?.from??'').slice(0,40),q:(Array.isArray(c?.q)?c.q:[]).slice(0,8).map(x=>String(x).slice(0,120))});
+const cleanAns=a=>(Array.isArray(a)?a:[]).slice(0,8).map(x=>String(x??'').slice(0,300));
+
+/* a card travels inside its link, using only letters, digits and hyphens */
+const pipe=async(b,T)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer());
+async function pack(o){let b=new TextEncoder().encode(JSON.stringify(o)),f='p';
+ try{b=await pipe(b,new CompressionStream('deflate-raw'));f='z'}catch{}
+ return 'wish-'+f+btoa(Array.from(b,x=>String.fromCharCode(x)).join('')).replace(/=/g,'').replace(/\+/g,'-0').replace(/\//g,'-1')}
+async function unpack(t){const m=/wish-([pz])([A-Za-z0-9-]+)/.exec(t);if(!m||m[2].length>20000)return null;
+ try{let b=Uint8Array.from(atob(m[2].replace(/-0/g,'+').replace(/-1/g,'/')),c=>c.charCodeAt(0));
+ if(m[1]=='z')b=await pipe(b,new DecompressionStream('deflate-raw'));
+ const o=JSON.parse(new TextDecoder().decode(b));
+ return {c:cleanCard(o.c),a:o.a?cleanAns(o.a):null,n:String(o.n??'').slice(0,40)}}catch{return null}}
+
+const saved=store.get('wish-draft',null);let S={v:'board',card:saved?cleanCard(saved):null};
+
+const face=(c,inner)=>`<article class="card open">${art(c.s)}<div class="in"><h2>${esc(c.title||'Your title here')}</h2>${c.to||c.msg?`<p>${c.to?`Dear ${esc(c.to)},\n`:''}${esc(c.msg)}</p>`:''}${c.from?`<div class="sig">Love, ${esc(c.from)}</div>`:''}${inner}</div></article>`;
+const blanks=(c,a=[])=>c.q.map((q,i)=>q||a[i]?`<div class="blank"><b>${esc(q)}</b><span><i style="--i:${i}">${esc(a[i])}</i></span></div>`:'').join('');
+
+let tt;
+function toast(m,undo){const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:3500)}
+
+let shown='';
+function preview(){const t=document.createElement('template'),k=S.card.s;t.innerHTML=face(S.card,blanks(S.card));
+ /* while typing, swap only the words so the picture keeps playing */
+ if(shown==k&&$('preview').firstChild)$('preview').querySelector('.in').innerHTML=t.content.querySelector('.in').innerHTML;else $('preview').replaceChildren(t.content);shown=k;store.set('wish-draft',S.card);$('out1').textContent=''}
+function drawQs(){const x='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+ $('qs').innerHTML=S.card.q.map((q,i)=>`<div class="q"><input id="q${i}" data-i="${i}" maxlength="120" aria-label="Blank ${i+1}" placeholder="I wish for" value="${esc(q)}"><button type="button" data-x="${i}" aria-label="Remove blank ${i+1}">${x}</button></div>`).join('');$('add').hidden=S.card.q.length>=8}
+function drawPics(){$('pics').innerHTML=Object.keys(ART).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==S.card.s}" aria-label="${ART[k][0]}">${art(k,1)}</button>`).join('')}
+function fillForm(){for(const k of['to','from','title','msg'])$(k).value=S.card[k];drawQs();drawPics();preview()}
+
+/* link box, used for sending and for replying */
+async function linkBox(el,o,text){const url=base()+'#'+await pack(o),id='link'+uid++;
+ el.innerHTML=`<label for="${id}">${esc(text.label)}</label><textarea id="${id}" rows="3" readonly></textarea><div class="row" style="margin-top:8px"><button type="button" class="go">Copy link</button>${navigator.share&&!inClaude?'<button type="button" class="sh">Share</button>':''}</div><p class="small" style="margin-top:10px">${esc(text.note)}</p>`;
+ const t=el.querySelector('textarea');t.value=url;
+ el.querySelector('.go').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it in a text or chat.')}catch{t.focus();t.select();toast('Link selected. Copy it from the box.')}};
+ const s=el.querySelector('.sh');if(s)s.onclick=()=>navigator.share({text:text.share,url}).catch(()=>{});
+ el.scrollIntoView({block:'nearest'})}
+
+function show(){const mk=S.v=='make';$('make').hidden=!mk;$('pick').hidden=S.v!='board';$('view').hidden=mk||S.v=='board';$('home').hidden=S.v=='board';$('home').textContent=mk?'Choice board':'Make my own card';
+ if(S.v=='board'){$('top').textContent='Pick a card to make';$('resume').hidden=!S.card;if(S.card)$('go-on').textContent=`Keep working on "${S.card.title||'my card'}"`;return}
+ if(mk){$('top').textContent='Make a wish card';fillForm();return}
+ const c=S.c,V=$('view');
+ if(S.v=='fill'){$('top').textContent=c.from?`A card from ${c.from}`:'A card for you';
+  V.innerHTML=face(c,`<form id="ff" class="in" style="padding:0">${c.q.map((q,i)=>q?`<div><label for="a${i}">${esc(q)}</label><textarea id="a${i}" data-a="${i}" rows="2" maxlength="300">${esc(S.a[i])}</textarea></div>`:'').join('')}<div><label for="by">Signed</label><input id="by" maxlength="40" value="${esc(S.n)}"></div><button class="go">Finish my card</button><div id="out2"></div></form>`)+(S.test?'<button id="back">Back to editing</button>':'');
+  if($('back'))$('back').onclick=()=>{S={v:'make',card:S.card};show()};
+  $('ff').oninput=e=>{if(e.target.id=='by')S.n=e.target.value;else if(e.target.dataset.a)S.a[e.target.dataset.a]=e.target.value;else return;$('out2').textContent=''};
+  $('ff').onsubmit=e=>{e.preventDefault();if(!S.a.some(x=>x?.trim())){toast('Fill in at least one blank first.');return}
+   linkBox($('out2'),{c,a:c.q.map((_,i)=>S.a[i]||''),n:S.n},{label:`Send this link back${c.from?' to '+c.from:''}`,note:'Your answers are inside the link. They only reach your friend once you send it.',share:'I filled out your card'})}}
+ else{$('top').textContent=S.n?`${S.n} filled out the card`:'The card is filled out';
+  V.innerHTML=face(c,blanks(c,S.a)+(S.n?`<div class="sig">From ${esc(S.n)}</div>`:''))}
+ scrollTo(0,0)}
+
+async function open(t){const o=await unpack(t);if(!o)return false;
+ S={v:o.a?'reply':'fill',card:S.card,c:o.c,a:o.a||[],n:o.a?o.n:o.c.to};
+ if(o.a){const code=/wish-[A-Za-z0-9-]+/.exec(t)[0],k=store.get('wish-kept',[]).filter(x=>x.code!=code);k.unshift({code,name:o.n||'A friend',title:o.c.title});store.set('wish-kept',k.slice(0,40))}
+ $('openbox').hidden=true;show();return true}
+function kept(){const k=store.get('wish-kept',[]);$('kept').innerHTML=k.length?`<h3 style="margin-bottom:10px">Filled cards on this device</h3><div class="row starts">${k.map((x,i)=>`<button data-r="${i}">${esc(x.name)}: ${esc(x.title)}</button>`).join('')}</div>`:''}
+
+$('board').innerHTML=Object.keys(START).map(k=>`<button class="tile" data-s="${k}">${art(START[k].s)}${k}</button>`).join('');
+$('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const old=S.card;shown='';S={v:'make',card:{...fresh(b.dataset.s),to:old?.to||'',from:old?.from||''}};show();scrollTo(0,0);if(old)toast('New card started.',()=>{S={v:'make',card:old};show()})};
+$('go-on').onclick=()=>{S={v:'make',card:S.card};show();scrollTo(0,0)};
+$('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.card.s=b.dataset.k;for(const x of $('pics').children)x.setAttribute('aria-pressed',x==b);preview()};
+$('form').oninput=e=>{const t=e.target;if(t.dataset.i)S.card.q[t.dataset.i]=t.value;else if(['to','from','title','msg'].includes(t.id))S.card[t.id]=t.value;else return;preview()};
+$('qs').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;S.card.q.splice(b.dataset.x,1);drawQs();preview()};
+$('add').onclick=()=>{S.card.q.push('');drawQs();preview();$('q'+(S.card.q.length-1)).focus()};
+const ready=()=>{if(!S.card.title.trim()){toast('Write something for the front of the card.');$('title').focus();return}if(!S.card.q.some(q=>q.trim())){toast('Add at least one blank for your friend.');$('add').focus();return}const c=cleanCard(S.card);c.q=c.q.filter(q=>q.trim());return c};
+$('form').onsubmit=e=>{e.preventDefault();const c=ready();if(c)linkBox($('out1'),{c},{label:`Send this link${c.to?' to '+c.to:' to your friend'}`,note:'The whole card is inside the link, so anyone who has it can read the card. If the card does not open by itself, they can tap Open a card and paste the link.',share:'I made you a card to fill out'})};
+$('try').onclick=()=>{const c=ready();if(c){S={v:'fill',test:1,card:S.card,c,a:[],n:c.to};show()}};
+const still=v=>{document.documentElement.toggleAttribute('data-still',v);$('still').textContent=v?'Play drawings':'Pause drawings'};
+still(store.get('wish-still',false));$('still').onclick=()=>{const v=!document.documentElement.hasAttribute('data-still');still(v);store.set('wish-still',v)};
+$('home').onclick=()=>{S={v:'board',card:S.card};try{history.replaceState(null,'',location.pathname+location.search)}catch{}show();scrollTo(0,0)};
+$('openbtn').onclick=()=>{$('openbox').hidden=!$('openbox').hidden;kept();if(!$('openbox').hidden)$('paste').focus()};
+$('pasteno').onclick=()=>$('openbox').hidden=true;
+$('pastego').onclick=async()=>{if(await open($('paste').value))$('paste').value='';else toast('That does not look like a full card link. Copy all of it and try again.')};
+$('kept').onclick=e=>{const b=e.target.closest('[data-r]');if(b)open(store.get('wish-kept',[])[b.dataset.r].code)};
+const fromHash=async()=>{if(!location.hash.startsWith('#wish-'))return false;if(await open(location.hash))return true;toast('This card link is incomplete. Ask your friend to send it again.');return false};
+addEventListener('hashchange',fromHash);
+const start=async d=>{if(d?.v){S=d;show()}else{show();await fromHash()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
