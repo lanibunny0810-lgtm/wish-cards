@@ -136,7 +136,7 @@ textarea{border-radius:22px 7px 20px 8px/8px 20px 7px 22px}
 <main>
 <h1 id="top">What do you want to make?</h1>
 <section id="openbox" class="panel" hidden style="margin-bottom:20px">
-<div><label for="paste">Paste the link someone sent you</label><textarea id="paste" rows="2"></textarea></div>
+<div><label for="paste">Paste a link, or lots of wish links at once</label><textarea id="paste" rows="2"></textarea></div>
 <div class="row"><button class="go" id="pastego">Open it</button><button id="pasteno">Close</button></div>
 <div id="kept"></div></section>
 <div id="pick"><p id="resume" style="margin-bottom:26px" hidden><button class="go" id="go-on"></button></p><div class="decos"><button data-d="tree"><span class="crop" id="dt"></span><b>Wish tree</b>Friends hang wishes on it</button><button data-d="jar"><span class="crop" id="dj"></span><b>Wish jar</b>Friends drop wishes in it</button></div><div class="row" id="mine" hidden></div><h2 style="margin:6px 0 16px">Or send a card</h2><div class="row cats" id="cats"></div><div class="board" id="board"></div></div>
@@ -320,12 +320,14 @@ const go=n=>{S.step=n;drawStep();if($('form').getBoundingClientRect().top<0)$('f
 function fillForm(){for(const k of['to','from','title','msg','ask'])$(k).value=S.card[k];drawQs();drawPics();drawFun();drawStep();preview()}
 
 /* link box, used for sending and for replying */
-async function linkBox(el,o,text){const url=base()+'#'+await pack(o),id='link'+uid++;
+async function linkBox(el,o,text,auto){const url=base()+'#'+await pack(o),id='link'+uid++;
  el.innerHTML=`<label for="${id}">${esc(text.label)}</label><textarea id="${id}" rows="3" readonly></textarea><div class="row" style="margin-top:8px"><button type="button" class="go">Copy link</button>${navigator.share&&!inClaude?'<button type="button" class="sh">Share</button>':''}</div><p class="small" style="margin-top:10px">${esc(text.note)}</p>`;
  const t=el.querySelector('textarea');t.value=url;
  el.querySelector('.go').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it in a text or chat.')}catch{t.focus();t.select();toast('Link selected. Copy it from the box.')}};
- const s=el.querySelector('.sh');if(s)s.onclick=()=>navigator.share({text:text.share,url}).catch(()=>{});
- el.scrollIntoView({block:'nearest'})}
+ const s=el.querySelector('.sh'),send=()=>navigator.share({text:text.share,url}).then(()=>1,()=>0);if(s)s.onclick=send;
+ el.scrollIntoView({block:'nearest'});
+ /* friends go straight to their phone's share sheet; the box stays as a fallback */
+ if(auto&&s&&await send())toast('All done. Thank you!')}
 
 const scene=(d,ws,fresh)=>`<div class="scene">${art(d.k)}${ws.map((w,i)=>{const [x,y]=SPOTS[d.k][i];return `<button type="button" class="hang${w.id==fresh?' new':''}" data-w="${esc(w.id)}" style="left:${x/4}%;top:${y/6}%" aria-label="Wish from ${esc(w.n||'a friend')}">${orn(d.k,w.o)}<span>${esc(w.n||'?')}</span></button>`}).join('')}</div>`;
 function showDeco(V){
@@ -336,10 +338,11 @@ function showDeco(V){
   const pages=Math.max(1,Math.ceil(d.w.length/20)),at=S.fresh?d.w.findIndex(w=>w.id==S.fresh):-1,pg=Math.min(S.pg??(at<0?pages-1:Math.floor(at/20)),pages-1),n=d.w.length,off=shut(d);
   $('top').textContent=whose(d);
   V.innerHTML=`<div class="card">${scene(d,d.w.slice(pg*20,pg*20+20),S.fresh)}<div class="in"><h2>${n?`${n} ${n==1?'wish':'wishes'} so far`:'No wishes yet'}</h2><p>${n?off?`They stay closed until ${day(d.u)}.`:'Tap a decoration to read its wish.':'Send your link to friends. When one sends a link back, tap it and their wish shows up here.'}</p>${pages>1?`<div class="row"><button id="pb" ${pg?'':'disabled'}>Back</button><button id="pn" ${pg<pages-1?'':'disabled'}>More wishes</button></div>`:''}</div></div>
-<div class="panel"><div class="row"><button class="go" id="ask1">Get the link for friends</button><button id="bk1">Get a backup link</button></div><div id="out3"></div><div><label for="du2">Keep the wishes closed until</label><input id="du2" type="date" value="${d.u}"></div><div><button id="dx">Delete this ${d.k}</button></div></div><dialog id="read"></dialog>`;
+<div class="panel"><div class="row"><button class="go" id="ask1">Get the link for friends</button><button id="many">Add wishes I got</button><button id="bk1">Get a backup link</button></div><div id="out3"></div><div><label for="du2">Keep the wishes closed until</label><input id="du2" type="date" value="${d.u}"></div><div><button id="dx">Delete this ${d.k}</button></div></div><dialog id="read"></dialog>`;
   S.fresh='';
   const turn=x=>{S.pg=pg+x;show()};if($('pb')){$('pb').onclick=()=>turn(-1);$('pn').onclick=()=>turn(1)}
   $('ask1').onclick=()=>linkBox($('out3'),{d:{...d,w:d.w.slice(-20).map(w=>({id:w.id,o:w.o,n:w.n}))}},{label:'Send this link to all your friends',note:`They can see who already left a wish, but not what it says. Each friend sends you a link back. Open it in this same browser and it goes on your ${d.k}.`,share:d.m||`Leave a wish on my wish ${d.k}`});
+  $('many').onclick=()=>{$('openbox').hidden=false;kept();$('openbox').scrollIntoView({block:'center'});$('paste').focus({preventScroll:true})};
   $('bk1').onclick=()=>linkBox($('out3'),{b:d},{label:'Your private backup link',note:`This link holds your ${d.k} and every wish on it. Save it for yourself, or open it on another phone to copy your ${d.k} there. Do not send it to friends.`,share:`My wish ${d.k} backup`});
   $('du2').onchange=e=>{putD({...d,u:e.target.value});show()};
   $('dx').onclick=()=>{const all=decos();store.set('wish-decos',all.filter(x=>x.i!=d.i));S={v:'board',card:S.card};show();toast(`Wish ${d.k} deleted.`,()=>{putD(d);S={v:'deco',card:S.card,i:d.i};show()})};
@@ -349,12 +352,12 @@ function showDeco(V){
  const d=S.d;$('top').textContent=whose(d);
  if(S.v=='hang'){S.w??={id:rid(),o:0,n:'',m:''};const w=S.w,to=d.n||'your friend';
   const draw=()=>{$('sc').innerHTML=scene(d,[...d.w.slice(-19),{...w,n:w.n||'You'}],w.id)};
-  V.innerHTML=`<div class="card"><div id="sc"></div>${d.m?`<div class="in"><p>${esc(d.m)}</p><div class="sig">${esc(d.n)}</div></div>`:''}</div><form class="panel" id="hf"><fieldset><legend>Pick a decoration</legend><div class="orns">${ORN[d.k].map(([t],i)=>`<button type="button" data-o="${i}" aria-label="${t}" aria-pressed="${i==w.o}">${orn(d.k,i)}</button>`).join('')}</div></fieldset><div><label for="hn">Your name</label><input id="hn" maxlength="24" required value="${esc(w.n)}"></div><div><label for="hm">Your wish</label><textarea id="hm" rows="4" maxlength="240" required>${esc(w.m)}</textarea></div><button class="go">${d.k=='tree'?'Hang my wish':'Drop my wish in'}</button><div id="out4"></div></form>`;draw();
+  V.innerHTML=`<div class="card"><div id="sc"></div>${d.m?`<div class="in"><p>${esc(d.m)}</p><div class="sig">${esc(d.n)}</div></div>`:''}</div><form class="panel" id="hf"><fieldset><legend>Pick a decoration</legend><div class="orns">${ORN[d.k].map(([t],i)=>`<button type="button" data-o="${i}" aria-label="${t}" aria-pressed="${i==w.o}">${orn(d.k,i)}</button>`).join('')}</div></fieldset><div><label for="hn">Your name</label><input id="hn" maxlength="24" required value="${esc(w.n)}"></div><div><label for="hm">Your wish</label><textarea id="hm" rows="4" maxlength="240" required>${esc(w.m)}</textarea></div><button class="go">${d.k=='tree'?'Hang and send my wish':'Drop in and send my wish'}</button><div id="out4"></div></form>`;draw();
   if(d.u)V.querySelector('#hf').insertAdjacentHTML('beforeend',`<p class="small">${esc(to)} plans to open the wishes on ${day(d.u)}.</p>`);
   $('sc').onclick=e=>{const b=e.target.closest('.hang');if(b)toast(b.dataset.w==w.id?'This one is yours.':`Only ${to} can read this wish.`)};
   V.querySelector('.orns').onclick=e=>{const b=e.target.closest('button');if(!b)return;w.o=+b.dataset.o;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x==b);$('out4').textContent='';draw()};
   $('hf').oninput=e=>{if(e.target.id=='hn'){w.n=e.target.value;$('sc').querySelector('.hang:last-child span').textContent=w.n||'You'}else if(e.target.id=='hm')w.m=e.target.value;else return;$('out4').textContent=''};
-  $('hf').onsubmit=e=>{e.preventDefault();if(!w.m.trim()||!w.n.trim()){toast('Add your name and a wish first.');return}linkBox($('out4'),{g:{i:d.i,k:d.k,n:d.n,w}},{label:`Last step: send this link to ${to}`,note:`Your wish is inside the link. It goes on the ${d.k} when ${to} opens it.`,share:`I left a wish on your ${d.k}`});hearts()};return}
+  $('hf').onsubmit=e=>{e.preventDefault();if(!w.m.trim()||!w.n.trim()){toast('Add your name and a wish first.');return}linkBox($('out4'),{g:{i:d.i,k:d.k,n:d.n,w}},{label:`Last step: send this link to ${to}`,note:`Your wish is inside the link. It goes on the ${d.k} when ${to} opens it.`,share:`I left a wish on your ${d.k}`},1);hearts()};return}
  /* a wish that was opened somewhere its tree does not live */
  const w=d.w[0];V.innerHTML=`<div class="card">${scene(d,d.w,w.id)}<div class="in"><h2>This wish is for ${esc(d.n||'a friend')}</h2><p>If you wrote it, send this link to ${esc(d.n||'your friend')} and it will go on the ${d.k}.</p><p>If this is your ${d.k}, open the link in the browser where you made it, or start keeping your ${d.k} here.</p><div class="row"><button class="go" id="kp">This is my ${d.k}, keep it here</button></div></div></div>`;
  $('kp').onclick=()=>{putD(d);S={v:'deco',card:S.card,i:d.i,fresh:w.id};show()}}
@@ -399,10 +402,10 @@ function show(){const mk=S.v=='make';$('make').hidden=!mk;$('pick').hidden=S.v!=
   const back=S.test?'<button id="back">Back to editing</button>':'',bk=()=>{if($('back'))$('back').onclick=()=>{S={v:'make',step:S.step,card:S.card};show()}};
   if(c.x&&!S.done){V.innerHTML=`<div class="card stage" id="stage"></div><div class="row"><button id="skip">Skip to the card</button>${back}</div>`;bk();
    const done=()=>{S.done=1;show();hearts()};$('skip').onclick=done;PLAY[c.x]($('stage'),c,done);scrollTo(0,0);return}
-  V.innerHTML=face(c,`<form id="ff" class="in" style="padding:0">${said(c,S.y)}${c.q.map((q,i)=>q?`<div><label for="a${i}">${esc(q)}</label><textarea id="a${i}" data-a="${i}" rows="2" maxlength="300">${esc(S.a[i])}</textarea></div>`:'').join('')}<div><label for="by">Signed</label><input id="by" maxlength="40" value="${esc(S.n)}"></div><button class="go">Finish my card</button><div id="out2"></div></form>`)+back;bk();
+  V.innerHTML=face(c,`<form id="ff" class="in" style="padding:0">${said(c,S.y)}${c.q.map((q,i)=>q?`<div><label for="a${i}">${esc(q)}</label><textarea id="a${i}" data-a="${i}" rows="2" maxlength="300">${esc(S.a[i])}</textarea></div>`:'').join('')}<div><label for="by">Signed</label><input id="by" maxlength="40" value="${esc(S.n)}"></div><button class="go">Finish and send my card</button><div id="out2"></div></form>`)+back;bk();
   $('ff').oninput=e=>{if(e.target.id=='by')S.n=e.target.value;else if(e.target.dataset.a)S.a[e.target.dataset.a]=e.target.value;else return;$('out2').textContent=''};
   $('ff').onsubmit=e=>{e.preventDefault();if(!S.y&&!S.a.some(x=>x?.trim())){toast('Write something back first.');return}
-   linkBox($('out2'),{c,a:c.q.map((_,i)=>S.a[i]||''),n:S.n,y:S.y||''},{label:`Send this link back${c.from?' to '+c.from:''}`,note:'Your answers are inside the link. They only reach your friend once you send it.',share:'I filled out your card'})}}
+   linkBox($('out2'),{c,a:c.q.map((_,i)=>S.a[i]||''),n:S.n,y:S.y||''},{label:`Send this link back${c.from?' to '+c.from:''}`,note:'Your answers are inside the link. They only reach your friend once you send it.',share:'I filled out your card'},1)}}
  else{$('top').textContent=S.n?`${S.n} filled out the card`:'The card is filled out';
   V.innerHTML=face(c,said(c,S.y)+blanks(c,S.a)+(S.n?`<div class="sig">From ${esc(S.n)}</div>`:''))}
  scrollTo(0,0)}
@@ -435,7 +438,11 @@ still(store.get('wish-still',false));$('still').onclick=()=>{const v=!document.d
 $('home').onclick=()=>{S={v:'board',card:S.card};try{history.replaceState(null,'',location.pathname+location.search)}catch{}show();scrollTo(0,0)};
 $('openbtn').onclick=()=>{$('openbox').hidden=!$('openbox').hidden;kept();if(!$('openbox').hidden)$('paste').focus()};
 $('pasteno').onclick=()=>$('openbox').hidden=true;
-$('pastego').onclick=async()=>{if(await open($('paste').value))$('paste').value='';else toast('That does not look like a full link. Copy all of it and try again.')};
+$('pastego').onclick=async()=>{const all=[...new Set($('paste').value.match(/wish-[pz][A-Za-z0-9-]+/g)||[])];
+ /* several wishes can be pasted at once, even with chat text around them */
+ if(all.length>1){let n=0,last='';for(const t of all){const o=await unpack(t),own=o?.g&&getD(o.g.i);if(!own)continue;const w=o.g.w[0];if(!own.w.some(x=>x.id==w.id)){putD({...own,w:[...own.w,w]});n++}last=own.i}
+  if(last){$('paste').value='';$('openbox').hidden=true;S={v:'deco',card:S.card,i:last};show();scrollTo(0,0);toast(n?`${n} new ${n==1?'wish':'wishes'} added!`:'You already have all of these.');if(n)hearts();return}}
+ if(await open($('paste').value))$('paste').value='';else toast('That does not look like a full link. Copy all of it and try again.')};
 $('kept').onclick=e=>{const b=e.target.closest('[data-r]');if(b)open(store.get('wish-kept',[])[b.dataset.r].code)};
 const fromHash=async()=>{if(!location.hash.startsWith('#wish-'))return false;if(await open(location.hash))return true;toast('This link is incomplete. Ask your friend to send it again.');return false};
 addEventListener('hashchange',fromHash);
