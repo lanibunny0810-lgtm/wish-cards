@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wish Cards</title>
-<meta name="claude:search" content="Wish Cards is a greeting card maker. A person picks from a choice board of eighteen cards, such as birthday, love letter, sorry or proposal, adds names, a wish, blanks to fill out and a surprise like a puzzle, present, candles or scratch-off, then sends a link. The friend plays the surprise, fills out the card and sends a link back. Animated crayon drawings and handwriting on pink paper. Like an e-card or digital greeting card.">
+<meta name="claude:search" content="Wish Cards is a greeting card maker. A person picks from a choice board of eighteen cards, such as birthday, love letter, sorry or proposal, adds names, a wish, blanks to fill out and a surprise like a puzzle, present, candles or scratch-off, then sends a link. The friend plays the surprise, fills out the card and sends a link back. A person can also start a wish tree or wish jar that many friends decorate. Animated crayon drawings and handwriting on pink paper. Like an e-card or Deco My Tree.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Wish Cards">
@@ -72,6 +72,19 @@ main>h1{font-size:clamp(28px,4vw,36px);margin:4px 0 26px;overflow-wrap:anywhere}
 @keyframes tear{0%{transform:none;opacity:0}20%{opacity:1}80%,100%{transform:translateY(16%);opacity:0}}
 @keyframes float{0%,100%{transform:translate(3%,-6%) rotate(4deg)}50%{transform:none}}
 @keyframes wag2{0%,60%,100%{transform:none}70%,90%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+.decos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}.decos button{background:#fffdf8;color:#2c1424;border-color:#2c1424;padding:9px 9px 13px;border-radius:30px 8px 26px 10px/10px 28px 8px 30px;box-shadow:5px 6px 0 #3d0b2a55;font-size:18px}.decos b{display:block;font:clamp(25px,4vw,34px)/1.1 "Gochi Hand","Comic Sans MS",cursive}
+.crop{display:block;height:clamp(170px,26vw,250px);overflow:hidden;margin-bottom:9px;border-radius:14px 5px 12px 6px}.crop .art{height:100%;aspect-ratio:auto}.crop img{object-fit:cover;object-position:50% 22%}
+#mine{margin-bottom:22px}#mine button{background:var(--panel)}
+.scene{position:relative}.card .scene{margin:10px 10px 0}.scene .art{aspect-ratio:2/3}
+.hang,.hang:hover{position:absolute;width:14.5%;min-height:0;padding:0;border:0;border-radius:6px;translate:-50% -40%;color:#2c1424;line-height:1}
+.orn{display:block;width:100%;overflow:visible;stroke:#2c1424;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.hang span{display:block;width:max-content;max-width:118%;margin:1px 0 0;position:relative;left:50%;translate:-50%;padding:1px 5px;background:#fffdf8;border-radius:5px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hang.new{animation:hangin 1s ease-out}
+@keyframes hangin{0%{transform:translateY(-160px) rotate(-30deg);opacity:0}60%{transform:translateY(6px) rotate(12deg);opacity:1}80%{transform:rotate(-7deg)}}
+.orns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.orns button{padding:8px;display:grid;place-items:center;background:#fffdf8}.orns .orn{width:46px}.orns [aria-pressed=true]{box-shadow:0 0 0 4px #ffe14d,0 0 0 6px #2c1424}
+dialog{width:min(440px,calc(100% - 32px));background:#fffdf8;color:#2c1424;border:2.5px solid #2c1424;border-radius:30px 8px 26px 10px/10px 28px 8px 30px;padding:24px;color-scheme:light}dialog::backdrop{background:#3d0b2aaa}dialog button{border-color:#2c1424}dialog button.go{background:#3d0b2a;color:#fff}
+.wish .orn{width:84px;margin:auto}.wish p{font:700 27px/1.25 Caveat,cursive;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}.wish .sig{margin-bottom:18px}
+button:disabled{opacity:.45;cursor:default}
 /* drawn by hand */
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='240' fill='none' stroke='%23d9688a' stroke-opacity='.32' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 52c-22-14-20-32-8-32 6 0 8 6 9 10 2-6 6-11 13-9 11 3 6 20-14 31M172 30l7 15 17 1-13 12 5 17-15-9-14 11 3-18-14-11 18-2zM100 128c12-12 26 2 16 12s-28 0-22-14 28-18 38-4M212 150c-20-13-18-29-7-29 6 0 8 6 8 9 2-6 6-10 12-8 10 3 5 18-13 28M40 176l5 12 14 1-10 9 4 14-13-7-11 9 2-15-11-8 14-2zM140 206q10-14 18 0t18 0 18-2'/%3E%3C/svg%3E")}
 .panel,.card,.tile{border:2.5px solid #2c1424;border-radius:30px 8px 26px 10px/10px 28px 8px 30px;box-shadow:5px 6px 0 #3d0b2a55}
@@ -116,17 +129,17 @@ textarea{border-radius:22px 7px 20px 8px/8px 20px 7px 22px}
 @keyframes blink{0%,91%,100%{transform:none}95%{transform:scaleY(.08)}}
 @keyframes crawl{0%,100%{transform:none}25%{transform:translateX(-5%) rotate(-7deg)}50%{transform:translateX(-10%) rotate(5deg)}75%{transform:translateX(-5%) rotate(-5deg)}}
 @keyframes scribble{0%{clip-path:inset(0 100% 0 0)}45%,90%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
-[data-still] :is(.flame svg,.art img,.open,.open *){animation:none!important}
-@media(prefers-reduced-motion:reduce){.flame svg,.art img,.open,.open *{animation:none!important}.tile{transition:none}#still{display:none}}
+[data-still] :is(.hang,.flame svg,.art img,.open,.open *){animation:none!important}
+@media(prefers-reduced-motion:reduce){.hang.new,.flame svg,.art img,.open,.open *{animation:none!important}.tile{transition:none}#still{display:none}}
 </style></head><body>
-<header><div class="brand"><img src="logo.svg" alt="" width="64" height="64"><div class="name"><b>Wish Cards</b><span>Surprises you send as a link</span></div></div><div class="row"><button id="home" hidden>Choice board</button><button id="still">Pause drawings</button><button id="openbtn">Open a card</button></div></header>
+<header><div class="brand"><img src="logo.svg" alt="" width="64" height="64"><div class="name"><b>Wish Cards</b><span>Surprises you send as a link</span></div></div><div class="row"><button id="home" hidden>Choice board</button><button id="still">Pause drawings</button><button id="openbtn">Open a link</button></div></header>
 <main>
-<h1 id="top">Pick a card to make</h1>
+<h1 id="top">What do you want to make?</h1>
 <section id="openbox" class="panel" hidden style="margin-bottom:20px">
 <div><label for="paste">Paste the link someone sent you</label><textarea id="paste" rows="2"></textarea></div>
 <div class="row"><button class="go" id="pastego">Open it</button><button id="pasteno">Close</button></div>
 <div id="kept"></div></section>
-<div id="pick"><p id="resume" style="margin-bottom:26px" hidden><button class="go" id="go-on"></button></p><div class="row cats" id="cats"></div><div class="board" id="board"></div></div>
+<div id="pick"><p id="resume" style="margin-bottom:26px" hidden><button class="go" id="go-on"></button></p><div class="decos"><button data-d="tree"><span class="crop" id="dt"></span><b>Wish tree</b>Friends hang wishes on it</button><button data-d="jar"><span class="crop" id="dj"></span><b>Wish jar</b>Friends drop wishes in it</button></div><div class="row" id="mine" hidden></div><h2 style="margin:6px 0 16px">Or send a card</h2><div class="row cats" id="cats"></div><div class="board" id="board"></div></div>
 <div id="make" class="two" hidden><div id="preview"></div>
 <form class="panel" id="form">
 <div class="steps" id="steps"></div>
@@ -213,15 +226,25 @@ birds:['Two birds',`<rect width="400" height="240" fill="#ffd0dc"/><circle cx="2
 ring:['Ring in a box',`<rect width="400" height="240" fill="#2a2a6e"/><circle cx="200" cy="112" r="104" fill="#4646a0" stroke="none"/>@@twinkle 50 50 2.4 0@@${N(12,i=>`<path d="M${24+i*97%360} ${16+i*41%170}v12m-6-6h12" stroke="#ffe9a0" stroke-width="2.6" stroke-linecap="round"/>`)}@@@@<path d="M124 148l14-94h124l14 94z" fill="#8e1b3c"/><path d="M140 144l11-78h98l11 78z" fill="#fff0f4"/><ellipse cx="200" cy="124" rx="34" ry="38" fill="none"/><path d="M200 88a34 36 0 1 0 .1 0z" stroke="#ffc42e" stroke-width="10" fill="none"/>@@beat 50 29 2 0@@<path d="M176 64l12-14h24l12 14-24 28z" fill="#bff1ff"/><path d="M176 64h48M192 64l8 28 8-28M188 50l4 14M212 50l-4 14" stroke="#2c1424" stroke-width="2" fill="none"/>@@@@<path d="M112 146h176v62q-88 12-176 0z" fill="#c42a56"/><path d="M112 146h176v14H112z" fill="#e2527a"/><path d="M186 176h28v14h-28z" fill="#ffc42e"/>`],
 puzzle:['Puzzle',`<rect width="400" height="240" fill="#22a39a"/><path d="M96 30h96v34q22-14 22 10t-22 10v36h-36q14 22-10 22t-10-22H96z" fill="#ffe14d"/><path d="M96 120h40q-14 22 10 22t10-22h36v34q-22-14-22 10t22 10v40H96z" fill="#ff8fab"/><path d="M192 120h32q-14-22 10-22t10 22h44v94h-96v-40q-22 14-22-10t22-10z" fill="#8fd0ff"/>@@float 60 30 3 0@@<path d="M222 22h96v90h-42q14-22-10-22t-10 22h-34V76q22 14 22-10t-22-10z" fill="#ff8a2b"/><path d="M272 78c-26-16-21-32-10-32 5 0 8 4 10 9 2-5 5-9 10-9 11 0 16 16-10 32z" fill="#fff"/>`],
 gift:['Present',`<rect width="400" height="240" fill="#ff7a4d"/><path d="M0 196h400v44H0z" fill="#ffd34d"/>${[0,5].map(d=>`@@fall 50 50 10 ${d}@@`+N(16,i=>`<path d="M${i*71%390} ${20+i*53%190}l9 6" stroke="${['#fff','#ffe14d','#1a8f8a'][i%3]}" stroke-width="5" stroke-linecap="round"/>`)).join('')}@@wag2 50 90 1.6 0@@<path d="M122 108h156v106q-78 8-156 0z" fill="#1a8f8a"/><path d="M186 108h28v110h-28z" fill="#ffe14d"/><path d="M110 82h180v32H110z" fill="#23b0a9"/><path d="M186 82h28v32h-28z" fill="#ffe14d"/><path d="M198 80q-62-4-58-36 30-22 58 36zM202 80q62-4 58-36-30-22-58 36z" fill="#ffe14d"/><circle cx="200" cy="76" r="12" fill="#ffc42e"/>`]});
-for(const k in ART)ART[k][1]=ART[k][1].replace(/<(path|rect|circle|ellipse) (?![^>]*stroke)/g,(m,t,i,all)=>all.lastIndexOf('<g',i)>all.lastIndexOf('</g',i)&&/^<g[^>]*stroke/.test(all.slice(all.lastIndexOf('<g',i)))?m:`<${t} class="ink" `);
+const tier=(a,b,w,c)=>`<path d="M200 ${a}Q${200-w*.4} ${b-(b-a)*.35} ${200-w} ${b-8}q${w*.18} 20 ${w*.36} 2 ${w*.14} 22 ${w*.32} 4 ${w*.14} 20 ${w*.32} 2 ${w*.18} 20 ${w*.32} 0 ${w*.18} 22 ${w*.32} 2 ${w*.2} 16 ${w*.36} -2Q${200+w*.4} ${b-(b-a)*.35} 200 ${a}z" fill="${c}"/>`;
+const DECO={
+tree:['Wish tree',`<defs><linearGradient id="tn" x2="0" y2="1"><stop stop-color="#14204f"/><stop offset="1" stop-color="#4a6fc0"/></linearGradient></defs><rect width="400" height="600" fill="url(#tn)"/>${N(40,i=>`<circle cx="${i*83%400}" cy="${i*47%330}" r="${1.4+i%3*.7}" fill="#fff" stroke="none"/>`)}<path d="M0 520q110-34 210-10t190-12v102H0z" fill="#fff"/><path d="M180 510h40v52q-20 8-40 0z" fill="#7a4a1e"/>${tier(170,522,190,'#1c6e4c')}${tier(105,334,152,'#23835a')}${tier(48,192,104,'#2c9a69')}${[[130,166,60],[118,292,96],[74,462,140]].map(([x,y,w])=>`<path d="M${200-w} ${y}q${w} 44 ${w*2} -14" stroke="#ffe9a0" stroke-width="3" fill="none"/>`).join('')}
+@@twinkle 50 50 1.8 0@@${[[150,177],[205,185],[128,312],[196,322],[262,304],[84,478],[160,490],[240,486],[312,468]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="${['#ffe14d','#ff8fab','#8ff0e0'][i%3]}" stroke="none"/>`).join('')}@@beat 50 8 2.4 0@@<path d="M200 18l10 21 23 3-17 16 5 23-21-12-21 12 5-23-17-16 23-3z" fill="#ffe14d"/>${[0,5].map(d=>`@@fall 50 50 10 ${d}@@`+N(26,i=>`<circle stroke="none" cx="${i*79%396}" cy="${i*131%590}" r="${2.5+i%3}" fill="#fff"/>`)).join('')}`,600],
+jar:['Wish jar',`<rect width="400" height="600" fill="#ff9e5e"/><circle cx="200" cy="330" r="220" fill="#ffc07a" stroke="none"/><path d="M0 540h400v60H0z" fill="#9a4b2c"/><ellipse cx="200" cy="556" rx="160" ry="12" fill="#6d3119" stroke="none"/><path d="M104 96h192v34q0 14 26 30 34 22 34 62v268q0 62-60 62H104q-60 0-60-62V222q0-40 34-62 26-16 26-30z" fill="#e6fbff"/><path d="M66 300q0-70 6-92M340 470V350" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M92 58h216v44q-108 10-216 0z" fill="#c98a4b"/><path d="M108 70h20M150 84h26M210 72h22M262 86h22" stroke="#8a5230" stroke-width="4" stroke-linecap="round"/><path d="M98 126q102 12 204 0" stroke="#e8456b" stroke-width="9" fill="none"/>@@swing 66 21 2.6 0@@<path d="M262 128q-34-26-34 0 2 20 34 0 34-26 34 0-2 20-34 0zM258 132l-14 34M266 132l16 32" fill="#e8456b" stroke="#2c1424" stroke-width="2.6"/>@@twinkle 50 50 2.6 0@@${N(10,i=>`<path d="M${70+i*97%260} ${190+i*61%320}v14m-7-7h14" stroke="#ffc42e" stroke-width="3.4" stroke-linecap="round"/>`)}`,600]};
+const ORN={
+tree:[['Red ball','<path d="M20 5h8v6h-8z" fill="#ffc42e"/><circle cx="24" cy="27" r="17" fill="#e8315c"/><path d="M14 22q3-6 8-7" stroke="#fff" fill="none"/>'],['Gold ball','<path d="M20 5h8v6h-8z" fill="#e8456b"/><circle cx="24" cy="27" r="17" fill="#ffcf3f"/><path d="M8 25l6 5 6-5 6 5 6-5 6 5 3-3" fill="none"/>'],['Star','<path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z" fill="#ffe14d"/>'],['Candy cane','<path d="M17 44V18q0-12 10-12t10 12v3h-7v-3q0-5-3-5t-3 5v26z" fill="#fff"/><path d="M17 38l7-5M17 28l7-5M20 13l6 2M32 9l-2 6" stroke="#e8315c" stroke-width="4"/>'],['Gingerbread','<path d="M24 4a9 9 0 0 1 8 13q10-1 10 5t-10 5l5 15q-6 5-9 0l-4-8-4 8q-3 5-9 0l5-15Q6 28 6 22t10-5a9 9 0 0 1 8-13z" fill="#b9733a"/><path d="M21 12v1M27 12v1M20 16q4 3 8 0M24 23v1M24 29v1" fill="none"/>'],['Bell','<path d="M24 5q12 2 12 18 0 8 6 13H6q6-5 6-13Q12 7 24 5z" fill="#ffc42e"/><circle cx="24" cy="39" r="4" fill="#e8315c"/>'],['Snowflake','<circle cx="24" cy="24" r="20" fill="#bfe9ff"/><path d="M24 9v30M11 17l26 14M37 17L11 31" stroke="#fff" stroke-width="4"/>'],['Heart','<path d="M24 43C3 28 5 8 15 8c5 0 8 4 9 8 1-4 4-8 9-8 10 0 12 20-9 35z" fill="#ff7d9c"/>']],
+jar:[['Paper star','<path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z" fill="#ffe14d"/><path d="M24 4v18l-13 21M24 22l20-3" fill="none"/>'],['Paper heart','<path d="M24 43C3 28 5 8 15 8c5 0 8 4 9 8 1-4 4-8 9-8 10 0 12 20-9 35z" fill="#f0567d"/><path d="M24 16v27" fill="none"/>'],['Paper crane','<path d="M4 12l16 14L30 6l4 20 10-4-12 18H18z" fill="#48a7de"/><path d="M20 26l12 14M34 26L18 40" fill="none"/>'],['Scroll','<path d="M10 10h28v28H10z" fill="#fff8e6"/><path d="M7 7h34v7H7zM7 34h34v7H7z" fill="#ffcf9a"/><path d="M16 20h16M16 27h12" fill="none"/>'],['Firefly','<circle cx="24" cy="32" r="13" fill="#ffe14d"/><path d="M24 22Q6 20 8 8q14 0 16 14 2-14 16-14 2 12-16 14z" fill="#dff4ff"/><circle cx="24" cy="19" r="6" fill="#2c1424"/>'],['Flower','<g fill="#ff9ec0"><circle cx="24" cy="12" r="8"/><circle cx="36" cy="21" r="8"/><circle cx="31" cy="35" r="8"/><circle cx="17" cy="35" r="8"/><circle cx="12" cy="21" r="8"/></g><circle cx="24" cy="25" r="7" fill="#ffc42e"/>'],['Moon','<path d="M30 5a20 20 0 1 0 12 28A17 17 0 0 1 30 5z" fill="#b9a4f0"/>'],['Clover','<path d="M24 24q-2 12 4 20" fill="none"/><g fill="#3fb562"><circle cx="16" cy="16" r="9"/><circle cx="32" cy="16" r="9"/><circle cx="16" cy="31" r="9"/><circle cx="32" cy="31" r="9"/></g>']]};
+const orn=(k,o)=>`<svg class="orn" viewBox="0 0 48 48" aria-hidden="true">${ORN[k][o][1]}</svg>`;
+const SPOTS={tree:[[130,30,2],[200,58,3],[270,75,3],[340,88,4],[410,114,4],[480,144,4]].reverse().flatMap(([y,w,n])=>Array.from({length:n},(_,i)=>[200-w+i*2*w/(n-1),y]).sort((a,b)=>Math.abs(a[0]-200)-Math.abs(b[0]-200))),jar:Array.from({length:20},(_,i)=>[92+i%4*72+(i>>2)%2*6-3,488-(i>>2)*66+(i%2?6:0)])};
+for(const A of [ART,DECO])for(const k in A)A[k][1]=A[k][1].replace(/<(path|rect|circle|ellipse) (?![^>]*stroke)/g,(m,t,i,all)=>all.lastIndexOf('<g',i)>all.lastIndexOf('</g',i)&&/^<g[^>]*stroke/.test(all.slice(all.lastIndexOf('<g',i)))?m:`<${t} class="ink" `);
 let uid=0;
 const CRAYON=`<filter id="crayon" filterUnits="userSpaceOnUse" x="-10" y="-10" width="420" height="260"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".32 .5" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 5.35" result="g"/><feComposite in="d" in2="g" operator="in"/></filter>`,INK='<style>.ink{stroke:#2c1424;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}</style>';
-const svgUrl=b=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">${CRAYON}${INK}<g filter="url(#crayon)">${b}</g></svg>`);
+const svgUrl=(b,h=240)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${h}" viewBox="0 0 400 ${h}">${CRAYON.replace('height="260"',`height="${h+20}"`)}${INK}<g filter="url(#crayon)">${b}</g></svg>`);
 const layers={},flat={};
-function art(k,still){
- if(still)return `<div class="art"><img alt="" src="${flat[k]??=svgUrl(ART[k][1].replace(/@@.*?@@/g,''))}"></div>`;
- layers[k]??=('@@@@'+ART[k][1]).split('@@').slice(1).reduce((o,x,i)=>(i%2?o[o.length-1].push(svgUrl(x)):o.push([x]),o),[]);
- return `<div class="art" role="img" aria-label="${ART[k][0]}">${layers[k].map(([m,u])=>{const [n,x,y,t,d]=m.split(' ');return `<img alt="" src="${u}"${n?` style="transform-origin:${x}% ${y}%;animation:${n} ${t}s -${d}s infinite ${/fall|rise|drift|shoot|pop/.test(n)?'linear':'ease-in-out'}"`:''}>`}).join('')}</div>`}
+function art(k,still){const [name,body,h]=ART[k]||DECO[k];
+ if(still)return `<div class="art"><img alt="" src="${flat[k]??=svgUrl(body.replace(/@@.*?@@/g,''),h)}"></div>`;
+ layers[k]??=('@@@@'+body).split('@@').slice(1).reduce((o,x,i)=>(i%2?o[o.length-1].push(svgUrl(x,h)):o.push([x]),o),[]);
+ return `<div class="art" role="img" aria-label="${name}">${layers[k].map(([m,u])=>{const [n,x,y,t,d]=m.split(' ');return `<img alt="" src="${u}"${n?` style="transform-origin:${x}% ${y}%;animation:${n} ${t}s -${d}s infinite ${/fall|rise|drift|shoot|pop/.test(n)?'linear':'ease-in-out'}"`:''}>`}).join('')}</div>`}
 
 const START={
 'Love letter':{s:'rose',x:'scratch',title:'A letter for you',msg:'I have been trying to find the right words. You are the first person I want to tell things to, and my favorite part of every day.',q:['Something I have always wanted to tell you']},
@@ -250,15 +273,27 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{re
 const cleanCard=c=>({x:Object.hasOwn(FUN,c?.x)?c.x:'',ask:String(c?.ask??'').slice(0,80),s:Object.hasOwn(ART,c?.s)?c.s:'wish',title:String(c?.title??'').slice(0,70),msg:String(c?.msg??'').slice(0,500),to:String(c?.to??'').slice(0,40),from:String(c?.from??'').slice(0,40),q:(Array.isArray(c?.q)?c.q:[]).slice(0,8).map(x=>String(x).slice(0,120))});
 const cleanAns=a=>(Array.isArray(a)?a:[]).slice(0,8).map(x=>String(x??'').slice(0,300));
 
+/* wish trees and jars: kept on their owner's device, one link per wish */
+const str=(x,n)=>String(x??'').slice(0,n),rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>(x%36).toString(36)).join('');
+const kind=k=>k=='jar'?'jar':'tree';
+const cleanWish=w=>({id:str(w?.id,12),o:Math.min(7,Math.max(0,w?.o|0)),n:str(w?.n,24),m:str(w?.m,240)});
+const cleanDeco=d=>({i:str(d?.i,12),k:kind(d?.k),n:str(d?.n,24),m:str(d?.m,200),u:/^\d{4}-\d\d-\d\d$/.test(d?.u)?d.u:'',w:(Array.isArray(d?.w)?d.w:[]).slice(0,200).map(cleanWish)});
+const decos=()=>store.get('wish-decos',[]).map(cleanDeco),getD=i=>decos().find(d=>d.i==i);
+const putD=d=>{const a=decos(),i=a.findIndex(x=>x.i==d.i);if(i<0)a.unshift(d);else a[i]=d;store.set('wish-decos',a);return !!getD(d.i)};
+const day=u=>{const [y,m,d]=u.split('-');return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})};
+const today=()=>{const d=new Date;return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const shut=d=>!!d.u&&today()<d.u,whose=d=>d.n?`${d.n}'s wish ${d.k}`:`A wish ${d.k}`;
+
 /* a card travels inside its link, using only letters, digits and hyphens */
 const pipe=async(b,T)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer());
 async function pack(o){let b=new TextEncoder().encode(JSON.stringify(o)),f='p';
  try{b=await pipe(b,new CompressionStream('deflate-raw'));f='z'}catch{}
  return 'wish-'+f+btoa(Array.from(b,x=>String.fromCharCode(x)).join('')).replace(/=/g,'').replace(/\+/g,'-0').replace(/\//g,'-1')}
-async function unpack(t){const m=/wish-([pz])([A-Za-z0-9-]+)/.exec(t);if(!m||m[2].length>20000)return null;
+async function unpack(t){const m=/wish-([pz])([A-Za-z0-9-]+)/.exec(t);if(!m||m[2].length>60000)return null;
  try{let b=Uint8Array.from(atob(m[2].replace(/-0/g,'+').replace(/-1/g,'/')),c=>c.charCodeAt(0));
  if(m[1]=='z')b=await pipe(b,new DecompressionStream('deflate-raw'));
  const o=JSON.parse(new TextDecoder().decode(b));
+ if(o.d)return {d:cleanDeco(o.d)};if(o.b)return {b:cleanDeco(o.b)};if(o.g)return {g:{...cleanDeco(o.g),w:[cleanWish(o.g.w,o.g.k)]}};
  return {c:cleanCard(o.c),a:o.a?cleanAns(o.a):null,y:['Yes!','No'].includes(o.y)?o.y:'',n:String(o.n??'').slice(0,40)}}catch{return null}}
 
 const saved=store.get('wish-draft',null);let S={v:'board',card:saved?cleanCard(saved):null};
@@ -292,6 +327,44 @@ async function linkBox(el,o,text){const url=base()+'#'+await pack(o),id='link'+u
  const s=el.querySelector('.sh');if(s)s.onclick=()=>navigator.share({text:text.share,url}).catch(()=>{});
  el.scrollIntoView({block:'nearest'})}
 
+const scene=(d,ws,fresh)=>`<div class="scene">${art(d.k)}${ws.map((w,i)=>{const [x,y]=SPOTS[d.k][i];return `<button type="button" class="hang${w.id==fresh?' new':''}" data-w="${esc(w.id)}" style="left:${x/4}%;top:${y/6}%" aria-label="Wish from ${esc(w.n||'a friend')}">${orn(d.k,w.o)}<span>${esc(w.n||'?')}</span></button>`}).join('')}</div>`;
+function showDeco(V){
+ if(S.v=='dnew'){const k=S.k;$('top').textContent=`Start a wish ${k}`;
+  V.innerHTML=`<div class="card"><div class="scene">${art(k)}</div></div><form class="panel" id="df"><div><label for="dn">Your name</label><input id="dn" maxlength="24" required value="${esc(S.card?.from)}"></div><div><label for="dm">Note to your friends</label><textarea id="dm" rows="2" maxlength="200">${k=='tree'?'Hang a wish on my tree!':'Drop a wish in my jar!'}</textarea></div><div><label for="du">Keep the wishes closed until (you can skip this)</label><input id="du" type="date" min="${today()}"></div><button class="go">Make my ${k}</button></form>`;
+  $('df').onsubmit=e=>{e.preventDefault();const d=cleanDeco({i:rid(),k,n:$('dn').value.trim(),m:$('dm').value.trim(),u:$('du').value,w:[]});if(!putD(d)){toast('This browser is not letting me save. Turn off private browsing and try again.');return}S={v:'deco',card:S.card,i:d.i};show()};return}
+ if(S.v=='deco'){const d=getD(S.i);if(!d){S={v:'board',card:S.card};show();return}
+  const pages=Math.max(1,Math.ceil(d.w.length/20)),at=S.fresh?d.w.findIndex(w=>w.id==S.fresh):-1,pg=Math.min(S.pg??(at<0?pages-1:Math.floor(at/20)),pages-1),n=d.w.length,off=shut(d);
+  $('top').textContent=whose(d);
+  V.innerHTML=`<div class="card">${scene(d,d.w.slice(pg*20,pg*20+20),S.fresh)}<div class="in"><h2>${n?`${n} ${n==1?'wish':'wishes'} so far`:'No wishes yet'}</h2><p>${n?off?`They stay closed until ${day(d.u)}.`:'Tap a decoration to read its wish.':'Send your link to friends. When one sends a link back, tap it and their wish shows up here.'}</p>${pages>1?`<div class="row"><button id="pb" ${pg?'':'disabled'}>Back</button><button id="pn" ${pg<pages-1?'':'disabled'}>More wishes</button></div>`:''}</div></div>
+<div class="panel"><div class="row"><button class="go" id="ask1">Get the link for friends</button><button id="bk1">Get a backup link</button></div><div id="out3"></div><div><label for="du2">Keep the wishes closed until</label><input id="du2" type="date" value="${d.u}"></div><div><button id="dx">Delete this ${d.k}</button></div></div><dialog id="read"></dialog>`;
+  S.fresh='';
+  const turn=x=>{S.pg=pg+x;show()};if($('pb')){$('pb').onclick=()=>turn(-1);$('pn').onclick=()=>turn(1)}
+  $('ask1').onclick=()=>linkBox($('out3'),{d:{...d,w:d.w.slice(-20).map(w=>({id:w.id,o:w.o,n:w.n}))}},{label:'Send this link to all your friends',note:`They can see who already left a wish, but not what it says. Each friend sends you a link back. Open it in this same browser and it goes on your ${d.k}.`,share:d.m||`Leave a wish on my wish ${d.k}`});
+  $('bk1').onclick=()=>linkBox($('out3'),{b:d},{label:'Your private backup link',note:`This link holds your ${d.k} and every wish on it. Save it for yourself, or open it on another phone to copy your ${d.k} there. Do not send it to friends.`,share:`My wish ${d.k} backup`});
+  $('du2').onchange=e=>{putD({...d,u:e.target.value});show()};
+  $('dx').onclick=()=>{const all=decos();store.set('wish-decos',all.filter(x=>x.i!=d.i));S={v:'board',card:S.card};show();toast(`Wish ${d.k} deleted.`,()=>{putD(d);S={v:'deco',card:S.card,i:d.i};show()})};
+  V.querySelector('.scene').onclick=e=>{const b=e.target.closest('.hang');if(!b)return;const w=d.w.find(x=>x.id==b.dataset.w);if(off){toast(`No peeking! It opens on ${day(d.u)}.`);return}
+   const g=$('read');g.innerHTML=`<div class="wish">${orn(d.k,w.o)}<p>${esc(w.m)}</p><div class="sig">${esc(w.n||'A friend')}</div></div><div class="row"><button class="go" id="rc">Close</button><button id="rx">Remove</button></div>`;g.showModal();$('rc').onclick=()=>g.close();
+   $('rx').onclick=()=>{g.close();putD({...d,w:d.w.filter(x=>x!=w)});show();toast('Wish removed.',()=>{putD(d);show()})}};return}
+ const d=S.d;$('top').textContent=whose(d);
+ if(S.v=='hang'){S.w??={id:rid(),o:0,n:'',m:''};const w=S.w,to=d.n||'your friend';
+  const draw=()=>{$('sc').innerHTML=scene(d,[...d.w.slice(-19),{...w,n:w.n||'You'}],w.id)};
+  V.innerHTML=`<div class="card"><div id="sc"></div>${d.m?`<div class="in"><p>${esc(d.m)}</p><div class="sig">${esc(d.n)}</div></div>`:''}</div><form class="panel" id="hf"><fieldset><legend>Pick a decoration</legend><div class="orns">${ORN[d.k].map(([t],i)=>`<button type="button" data-o="${i}" aria-label="${t}" aria-pressed="${i==w.o}">${orn(d.k,i)}</button>`).join('')}</div></fieldset><div><label for="hn">Your name</label><input id="hn" maxlength="24" required value="${esc(w.n)}"></div><div><label for="hm">Your wish</label><textarea id="hm" rows="4" maxlength="240" required>${esc(w.m)}</textarea></div><button class="go">${d.k=='tree'?'Hang my wish':'Drop my wish in'}</button><div id="out4"></div></form>`;draw();
+  if(d.u)V.querySelector('#hf').insertAdjacentHTML('beforeend',`<p class="small">${esc(to)} plans to open the wishes on ${day(d.u)}.</p>`);
+  $('sc').onclick=e=>{const b=e.target.closest('.hang');if(b)toast(b.dataset.w==w.id?'This one is yours.':`Only ${to} can read this wish.`)};
+  V.querySelector('.orns').onclick=e=>{const b=e.target.closest('button');if(!b)return;w.o=+b.dataset.o;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x==b);$('out4').textContent='';draw()};
+  $('hf').oninput=e=>{if(e.target.id=='hn'){w.n=e.target.value;$('sc').querySelector('.hang:last-child span').textContent=w.n||'You'}else if(e.target.id=='hm')w.m=e.target.value;else return;$('out4').textContent=''};
+  $('hf').onsubmit=e=>{e.preventDefault();if(!w.m.trim()||!w.n.trim()){toast('Add your name and a wish first.');return}linkBox($('out4'),{g:{i:d.i,k:d.k,n:d.n,w}},{label:`Last step: send this link to ${to}`,note:`Your wish is inside the link. It goes on the ${d.k} when ${to} opens it.`,share:`I left a wish on your ${d.k}`});hearts()};return}
+ /* a wish that was opened somewhere its tree does not live */
+ const w=d.w[0];V.innerHTML=`<div class="card">${scene(d,d.w,w.id)}<div class="in"><h2>This wish is for ${esc(d.n||'a friend')}</h2><p>If you wrote it, send this link to ${esc(d.n||'your friend')} and it will go on the ${d.k}.</p><p>If this is your ${d.k}, open the link in the browser where you made it, or start keeping your ${d.k} here.</p><div class="row"><button class="go" id="kp">This is my ${d.k}, keep it here</button></div></div></div>`;
+ $('kp').onclick=()=>{putD(d);S={v:'deco',card:S.card,i:d.i,fresh:w.id};show()}}
+function openDeco(o){const c=S.card;
+ if(o.d){const own=getD(o.d.i);S=own?{v:'deco',card:c,i:own.i}:{v:'hang',card:c,d:o.d}}
+ else if(o.b){const own=getD(o.b.i),ids=new Set(o.b.w.map(w=>w.id));putD(own?{...own,w:[...o.b.w,...own.w.filter(w=>!ids.has(w.id))]}:o.b);S={v:'deco',card:c,i:o.b.i}}
+ else{const own=getD(o.g.i),w=o.g.w[0];if(!own)S={v:'lost',card:c,d:o.g};else{const dup=own.w.some(x=>x.id==w.id);if(!dup)putD({...own,w:[...own.w,w]});S={v:'deco',card:c,i:own.i,fresh:w.id};toast(dup?`${w.n}'s wish is already here.`:`${w.n} left you a wish!`)}}
+ $('openbox').hidden=true;show();scrollTo(0,0);if(o.g&&S.v=='deco')hearts();return true}
+function drawMine(){const a=decos();$('mine').innerHTML=a.map(d=>`<button data-i="${esc(d.i)}">${esc(whose(d))} (${d.w.length})</button>`).join('');$('mine').hidden=!a.length}
+
 const moving=()=>!document.documentElement.hasAttribute('data-still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 function hearts(){if(!moving())return;const d=document.createElement('div');d.className='hearts';d.innerHTML=N(18,i=>`<svg viewBox="0 0 24 24" style="left:${(i*37+8)%96}%;--d:${i%6*.12}s;--r:${i*47%60-30}deg;--s:${20+i%4*8}px"><path d="M12 21C1 13 3 4 8 4c2 0 3 2 4 4 1-2 2-4 5-4 5 0 6 9-5 17z" fill="${['#e02450','#ffe14d','#fff'][i%3]}" stroke="#2c1424" stroke-width="1.6"/></svg>`);document.body.append(d);setTimeout(()=>d.remove(),3200)}
 
@@ -317,9 +390,10 @@ ask(el,c,done){let n=0;el.innerHTML=art(c.s)+`<div class="in"><h2>${esc(c.ask)}<
  no.onclick=()=>{if(n>=4||!moving()){S.y='No';S.done=1;show();return}const w=el.querySelector('.yn'),m=w.clientWidth-no.offsetWidth;n++;no.style.left=[1,.45,.95,.7][n-1]*m+'px';no.style.top=[96,150,30,110][n-1]+'px';$('hint').textContent=['Oops, it slipped away.','It is a fast one.','Are you sure?','Okay, it is tired. You can tap it now.'][n-1]}}};
 
 function show(){const mk=S.v=='make';$('make').hidden=!mk;$('pick').hidden=S.v!='board';$('view').hidden=mk||S.v=='board';$('home').hidden=S.v=='board';$('home').textContent=mk?'Choice board':'Make my own card';
- if(S.v=='board'){$('top').textContent='Pick a card to make';$('resume').hidden=!S.card;if(S.card)$('go-on').textContent=`Keep working on "${S.card.title||'my card'}"`;return}
+ if(S.v=='board'){drawMine();$('top').textContent='What do you want to make?';$('resume').hidden=!S.card;if(S.card)$('go-on').textContent=`Keep working on "${S.card.title||'my card'}"`;return}
  if(mk){$('top').textContent='Make your card';fillForm();return}
  const c=S.c,V=$('view');
+ if(['dnew','deco','hang','lost'].includes(S.v)){showDeco(V);return}
  if(S.v=='fill'){$('top').textContent=c.from?`A card from ${c.from}`:'A card for you';
   if(!c.q.length)c.q=['My note back to you'];
   const back=S.test?'<button id="back">Back to editing</button>':'',bk=()=>{if($('back'))$('back').onclick=()=>{S={v:'make',step:S.step,card:S.card};show()}};
@@ -333,7 +407,7 @@ function show(){const mk=S.v=='make';$('make').hidden=!mk;$('pick').hidden=S.v!=
   V.innerHTML=face(c,said(c,S.y)+blanks(c,S.a)+(S.n?`<div class="sig">From ${esc(S.n)}</div>`:''))}
  scrollTo(0,0)}
 
-async function open(t){const o=await unpack(t);if(!o)return false;
+async function open(t){const o=await unpack(t);if(!o)return false;if(o.d||o.b||o.g)return openDeco(o);
  S={v:o.a?'reply':'fill',card:S.card,c:o.c,a:o.a||[],y:o.y,n:o.a?o.n:o.c.to};
  if(o.a){const code=/wish-[A-Za-z0-9-]+/.exec(t)[0],k=store.get('wish-kept',[]).filter(x=>x.code!=code);k.unshift({code,name:o.n||'A friend',title:o.c.title});store.set('wish-kept',k.slice(0,40))}
  $('openbox').hidden=true;show();return true}
@@ -344,6 +418,9 @@ $('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const old
 $('go-on').onclick=()=>{S={v:'make',card:S.card};show();scrollTo(0,0)};
 $('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.card.s=b.dataset.k;for(const x of $('pics').children)x.setAttribute('aria-pressed',x==b);preview()};
 $('form').oninput=e=>{const t=e.target;if(t.dataset.i)S.card.q[t.dataset.i]=t.value;else if(['to','from','title','msg','ask'].includes(t.id))S.card[t.id]=t.value;else return;preview()};
+$('dt').innerHTML=art('tree');$('dj').innerHTML=art('jar');
+document.querySelector('.decos').onclick=e=>{const b=e.target.closest('button');if(b){S={v:'dnew',card:S.card,k:b.dataset.d};show();scrollTo(0,0)}};
+$('mine').onclick=e=>{const b=e.target.closest('button');if(b){S={v:'deco',card:S.card,i:b.dataset.i};show();scrollTo(0,0)}};
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.n)};
 $('fun').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.card.x=b.dataset.f;drawFun();preview();if(S.card.x=='ask')$('ask').focus();else $('fun').querySelector('[aria-pressed=true]').focus()};
 $('cats').innerHTML=Object.keys(GROUPS).map((k,i)=>`<button data-g="${k}" aria-pressed="${!i}">${k}</button>`).join('');
@@ -351,16 +428,16 @@ $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=GR
 $('qs').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;S.card.q.splice(b.dataset.x,1);drawQs();preview()};
 $('add').onclick=()=>{S.card.q.push('');drawQs();preview();$('q'+(S.card.q.length-1)).focus()};
 const ready=()=>{if(!S.card.title.trim()){go(1);toast('Write something for the front of the card.');$('title').focus();return}if(S.card.x=='ask'&&!S.card.ask.trim()){go(3);toast('Write your question first.');$('ask').focus();return}const c=cleanCard(S.card);c.q=c.q.filter(q=>q.trim());return c};
-$('form').onsubmit=e=>{e.preventDefault();if((S.step||0)<4){go((S.step||0)+1);return}const c=ready();if(c)linkBox($('out1'),{c},{label:`Send this link${c.to?' to '+c.to:' to your friend'}`,note:'The whole card is inside the link, so anyone who has it can read the card. If the card does not open by itself, they can tap Open a card and paste the link.',share:'I made you a card'})};
+$('form').onsubmit=e=>{e.preventDefault();if((S.step||0)<4){go((S.step||0)+1);return}const c=ready();if(c)linkBox($('out1'),{c},{label:`Send this link${c.to?' to '+c.to:' to your friend'}`,note:'The whole card is inside the link, so anyone who has it can read the card. If the card does not open by itself, they can tap Open a link and paste the link.',share:'I made you a card'})};
 $('try').onclick=()=>{const c=ready();if(c){S={v:'fill',test:1,step:S.step,card:S.card,c,a:[],n:c.to};show()}};
 const still=v=>{document.documentElement.toggleAttribute('data-still',v);$('still').textContent=v?'Play drawings':'Pause drawings'};
 still(store.get('wish-still',false));$('still').onclick=()=>{const v=!document.documentElement.hasAttribute('data-still');still(v);store.set('wish-still',v)};
 $('home').onclick=()=>{S={v:'board',card:S.card};try{history.replaceState(null,'',location.pathname+location.search)}catch{}show();scrollTo(0,0)};
 $('openbtn').onclick=()=>{$('openbox').hidden=!$('openbox').hidden;kept();if(!$('openbox').hidden)$('paste').focus()};
 $('pasteno').onclick=()=>$('openbox').hidden=true;
-$('pastego').onclick=async()=>{if(await open($('paste').value))$('paste').value='';else toast('That does not look like a full card link. Copy all of it and try again.')};
+$('pastego').onclick=async()=>{if(await open($('paste').value))$('paste').value='';else toast('That does not look like a full link. Copy all of it and try again.')};
 $('kept').onclick=e=>{const b=e.target.closest('[data-r]');if(b)open(store.get('wish-kept',[])[b.dataset.r].code)};
-const fromHash=async()=>{if(!location.hash.startsWith('#wish-'))return false;if(await open(location.hash))return true;toast('This card link is incomplete. Ask your friend to send it again.');return false};
+const fromHash=async()=>{if(!location.hash.startsWith('#wish-'))return false;if(await open(location.hash))return true;toast('This link is incomplete. Ask your friend to send it again.');return false};
 addEventListener('hashchange',fromHash);
 const start=async d=>{if(d?.v){S=d;show()}else{show();await fromHash()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
