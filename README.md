@@ -1,4 +1,4 @@
-# Wish cards
+# Heartcraft Cards and Wishes
 
 Pick a hand-drawn, animated card, write a wish with some blanks, and send the link to a friend. They fill it out and send a link back.
 

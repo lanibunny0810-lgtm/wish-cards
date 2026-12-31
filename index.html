@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wish cards to fill</title>
-<meta name="claude:search" content="A greeting card maker for fill-in-the-blank wishes. A person picks a card from a choice board of twelve, such as birthday, thank you or get well, changes the words and blanks, then copies a link for a friend, who fills it out and sends a link back. Everything looks hand drawn and gently moves: animated crayon pictures, wobbly ink lines and handwriting on pink paper. Like an e-card, digital greeting card or friendship questionnaire.">
+<title>Heartcraft Cards and Wishes</title>
+<meta name="claude:search" content="Heartcraft Cards and Wishes is a greeting card maker for fill-in-the-blank wishes. A person picks a card from a choice board of twelve, such as birthday, thank you or get well, changes the words and blanks, then copies a link for a friend, who fills it out and sends a link back. Everything looks hand drawn and gently moves: animated crayon pictures, wobbly ink lines and handwriting on pink paper. Like an e-card, digital greeting card or friendship questionnaire.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Wish Cards">
+<meta name="apple-mobile-web-app-title" content="Heartcraft">
+<meta property="og:title" content="Heartcraft Cards and Wishes">
+<meta property="og:description" content="Hand-drawn cards to fill out and send back.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&family=Caveat:wght@700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ff9db8,#4a1033);--ink:light-dark(#3d0b2a,#ffe9ef);--panel:light-dark(#fff,#2f0820);--line:light-dark(#b56a87,#a55f80);--go:light-dark(#3d0b2a,#ffe14d);--goink:light-dark(#fff,#3d0b2a)}
@@ -52,7 +54,8 @@ button:hover{border-color:var(--ink)}
 #toast{position:fixed;inset:auto 16px 18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#3d0b2a;color:#fff;border:1px solid #ff9db8;border-radius:12px;padding:10px 18px;display:flex;gap:14px;align-items:center;z-index:5}
 #toast button{border-color:#fff8;padding:6px 14px;min-height:44px}
 
-.brand{display:flex;align-items:center;gap:10px}.brand img{flex:none}.brand h1{overflow-wrap:anywhere}
+.brand{display:flex;align-items:center;gap:10px}.brand img{flex:none}.name{font-family:"Gochi Hand","Comic Sans MS",cursive;line-height:1}.name b{display:block;font-weight:400;font-size:clamp(38px,6vw,52px)}.name span{font-size:clamp(21px,3vw,25px)}
+main>h1{font-size:clamp(28px,4vw,36px);margin:4px 0 26px;overflow-wrap:anywhere}
 /* drawn by hand */
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='240' fill='none' stroke='%23d9688a' stroke-opacity='.32' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 52c-22-14-20-32-8-32 6 0 8 6 9 10 2-6 6-11 13-9 11 3 6 20-14 31M172 30l7 15 17 1-13 12 5 17-15-9-14 11 3-18-14-11 18-2zM100 128c12-12 26 2 16 12s-28 0-22-14 28-18 38-4M212 150c-20-13-18-29-7-29 6 0 8 6 8 9 2-6 6-10 12-8 10 3 5 18-13 28M40 176l5 12 14 1-10 9 4 14-13-7-11 9 2-15-11-8 14-2zM140 206q10-14 18 0t18 0 18-2'/%3E%3C/svg%3E")}
 .panel,.card,.tile{border:2.5px solid #2c1424;border-radius:30px 8px 26px 10px/10px 28px 8px 30px;box-shadow:5px 6px 0 #3d0b2a55}
@@ -100,8 +103,9 @@ textarea{border-radius:22px 7px 20px 8px/8px 20px 7px 22px}
 [data-still] :is(.art img,.open,.open *){animation:none!important}
 @media(prefers-reduced-motion:reduce){.art img,.open,.open *{animation:none!important}.tile{transition:none}#still{display:none}}
 </style></head><body>
-<header><div class="brand"><img src="logo.svg" alt="" width="64" height="64"><h1 id="top">Pick a card to make</h1></div><div class="row"><button id="home" hidden>Choice board</button><button id="still">Pause drawings</button><button id="openbtn">Open a card</button></div></header>
+<header><div class="brand"><img src="logo.svg" alt="" width="64" height="64"><div class="name"><b>Heartcraft</b><span>Cards and Wishes</span></div></div><div class="row"><button id="home" hidden>Choice board</button><button id="still">Pause drawings</button><button id="openbtn">Open a card</button></div></header>
 <main>
+<h1 id="top">Pick a card to make</h1>
 <section id="openbox" class="panel" hidden style="margin-bottom:20px">
 <div><label for="paste">Paste the link someone sent you</label><textarea id="paste" rows="2"></textarea></div>
 <div class="row"><button class="go" id="pastego">Open it</button><button id="pasteno">Close</button></div>
