@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wish Cards</title>
-<meta name="claude:search" content="Wish Cards is a greeting card maker. A person picks from a choice board of eighteen cards, such as birthday, love letter, sorry or proposal, adds names, a wish, blanks to fill out and a surprise like a little quest, puzzle, present or candles, then sends a link. The friend plays the surprise, fills out the card and sends a link back. A person can also start a wish tree, jar, cake, garden or sky that friends fill. Stickers, music, own drawings and handwriting on pastel pink paper, with smiling pictures and a bunny guide. Like an e-card or Deco My Tree.">
+<meta name="claude:search" content="Wish Cards is a greeting card maker. A person picks from a choice board of eighteen cards, such as birthday, love letter, sorry or proposal, adds names, a wish, stickers, music and a surprise like a little quest, puzzle, present or candles, then sends a link. The friend plays the surprise, reads the note and can write back. A person can also start a wish tree, jar, cake, garden or sky that friends fill. Stickers, music, own drawings and handwriting on pastel pink paper, with smiling pictures and a bunny guide. Like an e-card or Deco My Tree.">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Wish Cards">
@@ -61,7 +61,7 @@ main>h1{font-size:clamp(28px,4vw,36px);margin:4px 0 26px;overflow-wrap:anywhere}
 .steps{display:flex;flex-wrap:wrap;gap:6px}.steps button{flex:1 1 auto;padding:8px 9px}
 [data-step]{display:grid;gap:18px}
 .fun{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fun button{text-align:start;font-size:17px;padding:12px 14px}.fun b{display:block;font-weight:400;font-size:22px}
-@media(max-width:680px){#form{order:-1}header .row{gap:6px}header button{font-size:17px;padding:8px 9px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.steps button{font-size:17px;padding:7px 4px}}
+@media(max-width:680px){#form{order:-1}header .row{gap:6px}header button{font-size:17px;padding:8px 9px}.steps{display:grid;grid-template-columns:repeat(5,auto);gap:4px}.steps button{font-size:16px;padding:7px 3px}}
 .big{display:block;width:calc(100% - 20px);margin:0 10px 10px;padding:0;border:0;border-radius:0;overflow:hidden}
 .play{position:relative;margin:0 10px 10px}.play canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
 .flame{position:absolute;width:8.6%;height:26%;min-height:0;padding:0;border:0}.flame svg{display:block;width:100%;height:100%;transform-origin:50% 90%;animation:flick .8s infinite}
@@ -178,7 +178,6 @@ header button:nth-child(1),.cats button:nth-child(3n+1),.steps button:nth-child(
 <section data-step><div><label for="title">Front of the card</label><input id="title" maxlength="70"></div>
 <div><label for="msg">Your wish</label><textarea id="msg" rows="5" maxlength="500"></textarea></div></section>
 <section data-step><fieldset><legend>Paper</legend><div class="papers" id="papers"></div></fieldset><fieldset><legend>Music when it opens</legend><div class="row pills" id="songs"></div></fieldset><fieldset><legend>Stickers</legend><p class="small" style="margin-bottom:8px">Tap a sticker, then drag it anywhere on your card.</p><div class="tray" id="tray"></div><div class="row pills" id="stool" hidden><button type="button" data-a="+">Bigger</button><button type="button" data-a="-">Smaller</button><button type="button" data-a="r">Turn</button><button type="button" data-a="x">Remove</button></div></fieldset></section>
-<section data-step><fieldset><legend>Blanks for your friend to fill out</legend><div id="qs"></div><button type="button" id="add">Add a blank</button></fieldset><p class="small">You can remove them all. Your friend can still write a note back.</p></section>
 <section data-step><fieldset><legend>What happens before the card opens?</legend><div class="fun" id="fun"></div></fieldset><div id="askbox"><label for="ask">Your question</label><input id="ask" maxlength="80" placeholder="Will you come to my party?"></div><fieldset id="quizbox"></fieldset><fieldset id="guidebox"><legend>Who is the guide?</legend><div class="guides" id="guides"></div><div style="display:grid;gap:12px;margin-top:12px"><div><label for="gn">Its name</label><input id="gn" maxlength="16"></div><div><label for="gs">What it says first</label><input id="gs" maxlength="100" placeholder="Hi! I have a note for you."></div></div></fieldset></section>
 <section data-step><p>Your card is ready. Try it the way your friend will see it, then get the link.</p></section>
 <div class="row"><button class="go" id="next">Next</button><button type="button" id="try">Try it</button></div>
@@ -291,24 +290,24 @@ function art(k,still){const [name,body,h]=ART[k]||DECO[k.slice(1)];
  return `<div class="art" role="img" aria-label="${name}">${layers[k].map(([m,u])=>{const [n,x,y,t,d]=m.split(' ');return `<img alt="" src="${u}"${n?` style="transform-origin:${x}% ${y}%;animation:${n} ${t}s -${d}s infinite ${/fall|rise|drift|shoot|pop/.test(n)?'linear':'ease-in-out'}"`:''}>`}).join('')}</div>`}
 
 const START={
-'Love letter':{s:'rose',x:'stars',title:'A letter for you',msg:'I have been trying to find the right words. You are the first person I want to tell things to, and my favorite part of every day.',q:['Something I have always wanted to tell you']},
-'New Year':{s:'year',x:'stars',title:'Happy New Year!',msg:'I hope this one is full of good surprises. Before it starts, fill this out so we can look back at it next December.',q:['My favorite moment of this past year was','Next year I really want to','One thing we have to do together is']},
-'Birthday':{s:'cake',x:'candles',title:'Happy birthday!',msg:'Another year of you, lucky us. You blew out the candles, so now fill in the blanks.',q:['My birthday wish is','The best thing about being this age is','The cake I actually want is']},
-'Make a wish':{s:'wish',x:'garden',title:'Make a wish',msg:'I saved a wish for you. Write it down and send it back, and I will help it along.',q:['I wish for','It would make me so happy because','A small wish for you is']},
-'Best friends':{s:'star',x:'bunny',title:'How well do we know us?',msg:'I am so glad you are my friend. Now finish these sentences, and be honest.',q:['I knew we were friends when','You always make me laugh when','A song that sounds like us is','Our next adventure should be']},
-'Thank you':{s:'bloom',x:'garden',title:'Thank you for being you',msg:'You make ordinary days better. I want to know what makes yours better too.',q:['Something that made me smile this week','Something I could use a hand with','A treat I never say no to']},
-'Congrats':{s:'party',x:'gift',title:'You did it!',msg:'I am so proud of you. Tell me everything, starting here.',q:['The best part was','The hardest part was','We should celebrate by']},
-'Get well':{s:'mug',x:'bunny',title:'Feel better soon',msg:'Sending you a warm cup of something and a big hug. Fill this out from under your blanket.',q:['Right now I feel like','Something that would cheer me up is','When I am better I want to']},
-'Miss you':{s:'mail',x:'bunny',title:'I miss you!',msg:'It has been too long. Write me back so I can catch up.',q:['The biggest news in my life is','Something that made me think of you','We should see each other when']},
-'Just because':{s:'cat',x:'bunny',title:'Hi! Just because.',msg:'No reason for this card. You popped into my head, so now you have to answer some silly questions.',q:['If I were an animal I would be','My snack of the week is','The last thing that made me laugh was']},
-'Happy holidays':{s:'snow',x:'gift',title:'Happy holidays!',msg:'I hope yours are cozy and full of good food. Tell me about them.',q:['My favorite holiday tradition is','The coziest thing I can think of is','My holiday wish is']},
-'Good luck':{s:'luck',x:'garden',title:'Good luck!',msg:'You have got this. I found you a four-leaf clover, just in case.',q:['I am most nervous about','I am most excited about','After it is done I will']},
-'Sorry':{s:'bear',x:'ask',ask:'Do you forgive me?',title:'I am really sorry',msg:'I did not mean to hurt you. You matter to me, and I want to make it right.',q:['What would help is']},
-'Anniversary':{s:'birds',x:'puzzle',title:'Happy anniversary!',msg:'Another year of us. I would pick you all over again.',q:['My favorite day with you was','This year we should']},
-'Proposal':{s:'ring',x:'ask',ask:'Will you be mine?',title:'I have a question',msg:'You make everything better, and I want you by my side for whatever comes next.',q:[]},
-'Puzzle':{s:'puzzle',x:'puzzle',title:'You solved it!',msg:'I knew you would. You are the missing piece.',q:['The puzzle took me about']},
-'Surprise':{s:'gift',x:'gift',title:'Surprise!',msg:'You deserve something nice today, so I made you this.',q:['My face right now looks like']},
-'My own idea':{s:'draw',title:'',msg:'',q:['']}};
+'Love letter':{s:'rose',x:'stars',title:'A letter for you',msg:'I have been trying to find the right words. You are the first person I want to tell things to, and my favorite part of every day.'},
+'New Year':{s:'year',x:'stars',title:'Happy New Year!',msg:'I hope this one is full of good surprises. Thank you for being part of my last one. I cannot wait to see what we do next.'},
+'Birthday':{s:'cake',x:'candles',title:'Happy birthday!',msg:'Another year of you, lucky us. I hope your wish comes true, and I hope there is extra cake.'},
+'Make a wish':{s:'wish',x:'garden',title:'Make a wish',msg:'I made a wish, and it was for you. I hope something wonderful finds you soon. You deserve it.'},
+'Best friends':{s:'star',x:'bunny',title:'You are my favorite',msg:'I am so glad you are my friend. You make everything more fun. Here is to all our inside jokes, and the ones we have not made yet.'},
+'Thank you':{s:'bloom',x:'garden',title:'Thank you for being you',msg:'You make ordinary days better. I noticed, and I am so grateful. I hope today is extra kind to you.'},
+'Congrats':{s:'party',x:'gift',title:'You did it!',msg:'I am so proud of you. You worked so hard for this. Now go celebrate!'},
+'Get well':{s:'mug',x:'bunny',title:'Feel better soon',msg:'Sending you a warm cup of something and a big hug. Rest as much as you can. I will be here when you are better.'},
+'Miss you':{s:'mail',x:'bunny',title:'I miss you!',msg:'It has been too long. I keep saving up things to tell you. Let us hang out soon.'},
+'Just because':{s:'cat',x:'bunny',title:'Hi! Just because.',msg:'No reason for this card. You popped into my head and made me smile. I hope this makes you smile too.'},
+'Happy holidays':{s:'snow',x:'gift',title:'Happy holidays!',msg:'I hope yours are cozy and full of good food. I am sending you the biggest, warmest hug.'},
+'Good luck':{s:'luck',x:'garden',title:'Good luck!',msg:'You have got this. I found you a four-leaf clover, just in case. I am cheering for you the whole time.'},
+'Sorry':{s:'bear',x:'ask',ask:'Do you forgive me?',title:'I am really sorry',msg:'I did not mean to hurt you. You matter to me, and I want to make it right.'},
+'Anniversary':{s:'birds',x:'puzzle',title:'Happy anniversary!',msg:'Another year of us. I would pick you all over again.'},
+'Proposal':{s:'ring',x:'ask',ask:'Will you be mine?',title:'I have a question',msg:'You make everything better, and I want you by my side for whatever comes next.'},
+'Puzzle':{s:'puzzle',x:'puzzle',title:'You solved it!',msg:'I knew you would. You are the missing piece.'},
+'Surprise':{s:'gift',x:'gift',title:'Surprise!',msg:'You deserve something nice today, so I made you this.'},
+'My own idea':{s:'draw',title:'',msg:''}};
 const GROUPS={All:null,Birthday:['Birthday','Surprise','Make a wish','Puzzle'],Love:['Love letter','Proposal','Anniversary','Miss you','Puzzle'],Friends:['Best friends','Just because','Thank you','Miss you','Surprise'],'Cheer up':['Sorry','Get well','Good luck','Congrats'],Holidays:['New Year','Happy holidays']};
 const FUN={bunny:['Snack quest','Find snacks, feed your guide, match cards'],stars:['Starry quest','Draw a heart in the sky and catch stars'],garden:['Garden quest','Grow a flower and find ladybugs'],quiz:['Quiz','Answer questions only they would know'],'':['No surprise','The card opens right away'],gift:['Present','Tap it three times to unwrap'],candles:['Candles','Tap each one to blow it out'],puzzle:['Puzzle','Swap the pieces to fix the picture'],scratch:['Scratch-off','Rub the crayon away',1],ask:['Yes or no','Ask a question, and No runs away']};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -355,7 +354,7 @@ async function unpack(t){const m=/wish-([pz])([A-Za-z0-9-]+)/.exec(t);if(!m||m[2
  if(o.d)return {d:cleanDeco(o.d)};if(o.b)return {b:cleanDeco(o.b)};if(o.g)return {g:{...cleanDeco(o.g),w:[cleanWish(o.g.w,o.g.k)]}};
  return {c:cleanCard(o.c),a:o.a?cleanAns(o.a):null,y:['Yes!','No'].includes(o.y)?o.y:'',n:String(o.n??'').slice(0,40)}}catch{return null}}
 
-const saved=store.get('wish-draft',null);let S={v:'board',card:saved?cleanCard(saved):null};
+const saved=store.get('wish-draft',null);let S={v:'board',card:saved?{...cleanCard(saved),q:[]}:null};
 
 /* a finger drawing: points on a 200 by 120 grid, two base-36 digits each */
 const PEN=['#4a1f3a','#e8315c','#ff8a2b','#ffc42e','#3fae63','#3b8fd6','#8a5cd6','#ffffff'],DBG=['#ffffff','#ffe3ec','#fff3bf','#cfeeff','#2a2a5e'],WIDE=[5,10,20];
@@ -368,7 +367,8 @@ const stick=(k,on)=>`<div class="stk">${k.map(([i,x,y,w,t],n)=>`<${on?'button ty
 const paper=c=>c.p?` style="background:${PAPER[c.p][1]}"`:'';
 const face=(c,inner,ed)=>`<article class="card open"${paper(c)}>${pict(c)}${c.k.length||ed?stick(c.k,ed):''}<div class="in"><h2>${esc(c.title||'Your title here')}</h2>${c.to||c.msg?`<p>${c.to?`Dear ${esc(c.to)},\n`:''}${esc(c.msg)}</p>`:''}${c.from?`<div class="sig">Love, ${esc(c.from)}</div>`:''}${inner}</div></article>`;
 const said=(c,y)=>c.x=='ask'&&y?`<div class="blank"><b>${esc(c.ask)}</b><span><i style="--i:0">${esc(y)}</i></span></div>`:'';
-const blanks=(c,a=[])=>c.q.map((q,i)=>q||a[i]?`<div class="blank"><b>${esc(q)}</b><span><i style="--i:${i}">${esc(a[i])}</i></span></div>`:'').join('');
+const NOTE='My note back to you';
+const blanks=(c,a=[])=>c.q.map((q,i)=>(q&&q!=NOTE)||a[i]?`<div class="blank"><b>${esc(q)}</b><span><i style="--i:${i}">${esc(a[i])}</i></span></div>`:'').join('');
 
 let tt;
 function toast(m,undo){const t=$('toast');t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,undo?8000:3500)}
@@ -377,12 +377,10 @@ let shown='';
 function preview(){const t=document.createElement('template'),k=S.card.s+(S.card.s=='doodle'?JSON.stringify(S.card.d):'');t.innerHTML=face(S.card,blanks(S.card),1);
  /* while typing, swap only the words so the picture keeps playing */
  if(shown==k&&$('preview').firstChild){const a=$('preview'),b=t.content;a.querySelector('.in').innerHTML=b.querySelector('.in').innerHTML;a.querySelector('.stk').replaceWith(b.querySelector('.stk'));a.firstChild.style.background=b.firstChild.style.background}else $('preview').replaceChildren(t.content);shown=k;markSel();store.set('wish-draft',S.card);$('out1').textContent=''}
-function drawQs(){const x='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
- $('qs').innerHTML=S.card.q.map((q,i)=>`<div class="q"><input id="q${i}" data-i="${i}" maxlength="120" aria-label="Blank ${i+1}" placeholder="I wish for" value="${esc(q)}"><button type="button" data-x="${i}" aria-label="Remove blank ${i+1}">${x}</button></div>`).join('');$('add').hidden=S.card.q.length>=8}
 function drawPics(){const d=S.card.d;$('pics').innerHTML=`<button type="button" data-k="doodle" class="dd" aria-pressed="${S.card.s=='doodle'}">${d?`<div class="art"><img alt="" src="${svgUrl(doodle(d))}"></div>`:''}<span>${d?'Edit':'Draw it'}</span></button>`+Object.keys(ART).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k==S.card.s}" aria-label="${ART[k][0]}">${art(k,1)}</button>`).join('')}
-const STEPS=['Names','Words','Style','Blanks','Surprise','Send'];
+const STEPS=['Names','Words','Style','Surprise','Send'];
 function drawStep(){const n=S.step||0;$('steps').innerHTML=STEPS.map((t,i)=>`<button type="button" data-n="${i}" ${i==n?'aria-current="step"':''}>${t}</button>`).join('');
- document.querySelectorAll('[data-step]').forEach((e,i)=>e.hidden=i!=n);$('make').classList.toggle('styling',n==2);pick=-1;markSel();$('next').textContent=n==5?'Get the link to send':'Next: '+STEPS[n+1];$('out1').textContent=''}
+ document.querySelectorAll('[data-step]').forEach((e,i)=>e.hidden=i!=n);$('make').classList.toggle('styling',n==2);pick=-1;markSel();$('next').textContent=n==4?'Get the link to send':'Next: '+STEPS[n+1];$('out1').textContent=''}
 function drawFun(){$('fun').innerHTML=Object.entries(FUN).filter(([k,f])=>!f[2]||k==S.card.x).map(([k,[a,b]])=>`<button type="button" data-f="${k}" aria-pressed="${k==S.card.x}"><b>${a}</b>${b}</button>`).join('');$('askbox').hidden=S.card.x!='ask';const c=S.card;$('guidebox').hidden=!c.x||c.x=='ask';
  $('guides').innerHTML=Object.entries(GUIDE).map(([k,g])=>`<button type="button" data-k="${k}" aria-pressed="${k==c.g}" aria-label="${g[0]}">${g[1]}</button>`).join('');$('gn').placeholder=GUIDE[c.g][0];
  $('quizbox').hidden=c.x!='quiz';if(c.x=='quiz')while(c.z.length<3)c.z.push({q:'',a:['','','']});
@@ -418,7 +416,7 @@ $('wides').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.data
 $('dundo').onclick=()=>{D.l.pop();pad()};$('dno').onclick=()=>$('draw').close();
 $('dok').onclick=()=>{if(!D.l.length){toast('Draw something first.');return}S.card.d=cleanDraw(D);S.card.s='doodle';$('draw').close();drawPics();preview()};
 const go=n=>{S.step=n;drawStep();if($('form').getBoundingClientRect().top<0)$('form').scrollIntoView()};
-function fillForm(){for(const k of['to','from','title','msg','ask','gn','gs'])$(k).value=S.card[k];drawStyle();drawQs();drawPics();drawFun();drawStep();preview()}
+function fillForm(){for(const k of['to','from','title','msg','ask','gn','gs'])$(k).value=S.card[k];drawStyle();drawPics();drawFun();drawStep();preview()}
 
 /* link box, used for sending and for replying */
 async function linkBox(el,o,text,auto){const url=base()+'#'+await pack(o),id='link'+uid++;
@@ -553,15 +551,15 @@ function show(){hush();const mk=S.v=='make';$('make').hidden=!mk;$('pick').hidde
  const c=S.c,V=$('view');
  if(['dnew','deco','hang','lost'].includes(S.v)){showDeco(V);return}
  if(S.v=='fill'){$('top').textContent=c.from?`A card from ${c.from}`:'A card for you';
-  if(!c.q.length)c.q=['My note back to you'];
+  if(!c.q.length)c.q=[NOTE];
   const back=S.test?'<button id="back">Back to editing</button>':'',bk=()=>{if($('back'))$('back').onclick=()=>{S={v:'make',step:S.step,card:S.card};show()}};
   if(c.x&&!S.done){V.innerHTML=`<div class="card stage" id="stage"></div><div class="row"><button id="skip">Skip to the card</button>${back}</div>`;bk();
    const done=()=>{S.done=1;show();hearts();tune(c.o)};$('skip').onclick=done;(PLAY[c.x]||quest)($('stage'),c,done);scrollTo(0,0);return}
-  V.innerHTML=face(c,`<form id="ff" class="in" style="padding:0">${said(c,S.y)}${c.q.map((q,i)=>q?`<div><label for="a${i}">${esc(q)}</label><textarea id="a${i}" data-a="${i}" rows="2" maxlength="300">${esc(S.a[i])}</textarea></div>`:'').join('')}<div><label for="by">Signed</label><input id="by" maxlength="40" value="${esc(S.n)}"></div><button class="go">Finish and send my card</button><div id="out2"></div></form>`)+back;bk();
+  V.innerHTML=face(c,`<form id="ff" class="in" style="padding:0">${said(c,S.y)}${c.q.map((q,i)=>q?`<div><label for="a${i}">${q==NOTE?`Write back${c.from?' to '+esc(c.from):''} if you want to`:esc(q)}</label><textarea id="a${i}" data-a="${i}" rows="${q==NOTE?4:2}" maxlength="300">${esc(S.a[i])}</textarea></div>`:'').join('')}<div><label for="by">Signed</label><input id="by" maxlength="40" value="${esc(S.n)}"></div><button class="go">${c.q[0]==NOTE?"Send my reply":"Finish and send my card"}</button><div id="out2"></div></form>`)+back;bk();
   $('ff').oninput=e=>{if(e.target.id=='by')S.n=e.target.value;else if(e.target.dataset.a)S.a[e.target.dataset.a]=e.target.value;else return;$('out2').textContent=''};
   $('ff').onsubmit=e=>{e.preventDefault();if(!S.y&&!S.a.some(x=>x?.trim())){toast('Write something back first.');return}
-   linkBox($('out2'),{c,a:c.q.map((_,i)=>S.a[i]||''),n:S.n,y:S.y||''},{label:`Send this link back${c.from?' to '+c.from:''}`,note:'Your answers are inside the link. They only reach your friend once you send it.',share:'I filled out your card'},1)}}
- else{$('top').textContent=S.n?`${S.n} filled out the card`:'The card is filled out';
+   linkBox($('out2'),{c,a:c.q.map((_,i)=>S.a[i]||''),n:S.n,y:S.y||''},{label:`Send this link back${c.from?' to '+c.from:''}`,note:'Your reply is inside the link. They only reach your friend once you send it.',share:'I wrote you back'},1)}}
+ else{$('top').textContent=S.n?`${S.n} wrote back`:'Someone wrote back';
   V.innerHTML=face(c,said(c,S.y)+blanks(c,S.a)+(S.n?`<div class="sig">From ${esc(S.n)}</div>`:''))}
  scrollTo(0,0)}
 
@@ -569,13 +567,13 @@ async function open(t){const o=await unpack(t);if(!o)return false;if(o.d||o.b||o
  S={v:o.a?'reply':'fill',card:S.card,c:o.c,a:o.a||[],y:o.y,n:o.a?o.n:o.c.to};
  if(o.a){const code=/wish-[A-Za-z0-9-]+/.exec(t)[0],k=store.get('wish-kept',[]).filter(x=>x.code!=code);k.unshift({code,name:o.n||'A friend',title:o.c.title});store.set('wish-kept',k.slice(0,40))}
  $('openbox').hidden=true;show();if(!o.a&&!o.c.x)tune(o.c.o);return true}
-function kept(){const k=store.get('wish-kept',[]);$('kept').innerHTML=k.length?`<h3 style="margin-bottom:10px">Filled cards on this device</h3><div class="row starts">${k.map((x,i)=>`<button data-r="${i}">${esc(x.name)}: ${esc(x.title)}</button>`).join('')}</div>`:''}
+function kept(){const k=store.get('wish-kept',[]);$('kept').innerHTML=k.length?`<h3 style="margin-bottom:10px">Replies on this device</h3><div class="row starts">${k.map((x,i)=>`<button data-r="${i}">${esc(x.name)}: ${esc(x.title)}</button>`).join('')}</div>`:''}
 
 $('board').innerHTML=Object.keys(START).map(k=>`<button class="tile" data-s="${k}">${art(START[k].s)}${k}</button>`).join('');
 $('board').onclick=e=>{const b=e.target.closest('button');if(!b)return;const old=S.card;shown='';S={v:'make',card:{...fresh(b.dataset.s),to:old?.to||'',from:old?.from||''}};show();scrollTo(0,0);if(old)toast('New card started.',()=>{S={v:'make',card:old};show()})};
 $('go-on').onclick=()=>{S={v:'make',card:S.card};show();scrollTo(0,0)};
 $('pics').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k=='doodle'){openPad();return}S.card.s=b.dataset.k;for(const x of $('pics').children)x.setAttribute('aria-pressed',x==b);preview()};
-$('form').oninput=e=>{const t=e.target;if(t.dataset.i)S.card.q[t.dataset.i]=t.value;else if(t.dataset.z){const [i,k]=t.dataset.z.split('.');if(k=='q')S.card.z[i].q=t.value;else S.card.z[i].a[k]=t.value}else if(['to','from','title','msg','ask','gn','gs'].includes(t.id))S.card[t.id]=t.value;else return;preview()};
+$('form').oninput=e=>{const t=e.target;if(t.dataset.z){const [i,k]=t.dataset.z.split('.');if(k=='q')S.card.z[i].q=t.value;else S.card.z[i].a[k]=t.value}else if(['to','from','title','msg','ask','gn','gs'].includes(t.id))S.card[t.id]=t.value;else return;preview()};
 document.querySelector('.decos').innerHTML=Object.keys(KIND).map(k=>`<button data-d="${k}"><span class="crop">${art("_"+k)}</span><b>${DECO[k][0]}</b>${KIND[k][0]}</button>`).join('');
 document.querySelector('.decos').onclick=e=>{const b=e.target.closest('button');if(b){S={v:'dnew',card:S.card,k:b.dataset.d};show();scrollTo(0,0)}};
 $('mine').onclick=e=>{const b=e.target.closest('button');if(b){S={v:'deco',card:S.card,i:b.dataset.i};show();scrollTo(0,0)}};
@@ -583,10 +581,8 @@ $('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.n)}
 $('fun').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.card.x=b.dataset.f;drawFun();preview();if(S.card.x=='ask')$('ask').focus();else $('fun').querySelector('[aria-pressed=true]').focus()};
 $('cats').innerHTML=Object.keys(GROUPS).map((k,i)=>`<button data-g="${k}" aria-pressed="${!i}">${k}</button>`).join('');
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=GROUPS[b.dataset.g];for(const x of $('cats').children)x.setAttribute('aria-pressed',x==b);for(const t of $('board').children)t.hidden=!!g&&!g.includes(t.dataset.s)};
-$('qs').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;S.card.q.splice(b.dataset.x,1);drawQs();preview()};
-$('add').onclick=()=>{S.card.q.push('');drawQs();preview();$('q'+(S.card.q.length-1)).focus()};
-const ready=()=>{if(!S.card.title.trim()){go(1);toast('Write something for the front of the card.');$('title').focus();return}if(S.card.x=='ask'&&!S.card.ask.trim()){go(4);toast('Write your question first.');$('ask').focus();return}if(S.card.x=='quiz'&&!S.card.z.some(okQ)){go(4);toast('Write a question with a right answer and a wrong one.');$('z0q').focus();return}const c=cleanCard(S.card);c.z=c.z.filter(okQ);c.q=c.q.filter(q=>q.trim());return c};
-$('form').onsubmit=e=>{e.preventDefault();if((S.step||0)<5){go((S.step||0)+1);return}const c=ready();if(c)linkBox($('out1'),{c},{label:`Send this link${c.to?' to '+c.to:' to your friend'}`,note:'The whole card is inside the link, so anyone who has it can read the card. If the card does not open by itself, they can tap Open a link and paste the link.',share:'I made you a card'})};
+const ready=()=>{if(!S.card.title.trim()){go(1);toast('Write something for the front of the card.');$('title').focus();return}if(S.card.x=='ask'&&!S.card.ask.trim()){go(3);toast('Write your question first.');$('ask').focus();return}if(S.card.x=='quiz'&&!S.card.z.some(okQ)){go(3);toast('Write a question with a right answer and a wrong one.');$('z0q').focus();return}const c=cleanCard(S.card);c.z=c.z.filter(okQ);c.q=c.q.filter(q=>q.trim());return c};
+$('form').onsubmit=e=>{e.preventDefault();if((S.step||0)<4){go((S.step||0)+1);return}const c=ready();if(c)linkBox($('out1'),{c},{label:`Send this link${c.to?' to '+c.to:' to your friend'}`,note:'The whole card is inside the link, so anyone who has it can read the card. If the card does not open by itself, they can tap Open a link and paste the link.',share:'I made you a card'})};
 $('try').onclick=()=>{const c=ready();if(c){S={v:'fill',test:1,step:S.step,card:S.card,c,a:[],n:c.to};show()}};
 const still=v=>{document.documentElement.toggleAttribute('data-still',v);$('still').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${v?'<path d="M7 4l13 8-13 8z" fill="currentColor"/>':'<path d="M8 5v14M16 5v14"/>'}</svg>`;$('still').ariaLabel=$('still').title=v?'Play drawings':'Pause drawings'};
 const sound=v=>{mute=v;$('snd').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${v?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 9q3 3 0 6M20 6q5 6 0 12"/>'}</svg>`;$('snd').ariaLabel=$('snd').title=v?'Turn sound on':'Turn sound off';if(v)hush()};

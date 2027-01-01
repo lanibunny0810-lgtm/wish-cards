@@ -1,6 +1,6 @@
 # Wish Cards
 
-Pick a hand-drawn, animated card, write a wish, add blanks and a surprise, and send the link to a friend. They fill it out and send a link back.
+Pick a hand-drawn, animated card, write a wish, add stickers, music and a surprise, and send the link to a friend. They can write back with a link of their own.
 
 Website: https://lanibunny0810-lgtm.github.io/wish-cards/
 
